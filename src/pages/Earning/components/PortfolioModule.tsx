@@ -118,7 +118,7 @@ const PortfolioModule: React.FC<PortfolioModuleProps> = ({
           <div className="space-y-6">
             {/* GitHub */}
             <div>
-              <label className="block text-sm font-semibold text-[#071952] mb-2 flex items-center">
+              <label className="flex text-sm font-semibold text-[#071952] mb-2 items-center">
                 <Github className="w-5 h-5 mr-2" />
                 GitHub Profile
               </label>
@@ -133,7 +133,7 @@ const PortfolioModule: React.FC<PortfolioModuleProps> = ({
 
             {/* LinkedIn */}
             <div>
-              <label className="block text-sm font-semibold text-[#071952] mb-2 flex items-center">
+              <label className="flex text-sm font-semibold text-[#071952] mb-2 items-center">
                 <Linkedin className="w-5 h-5 mr-2" />
                 LinkedIn Profile
               </label>
@@ -148,7 +148,7 @@ const PortfolioModule: React.FC<PortfolioModuleProps> = ({
 
             {/* Resume Upload */}
             <div>
-              <label className="block text-sm font-semibold text-[#071952] mb-2 flex items-center">
+              <label className="flex text-sm font-semibold text-[#071952] mb-2 items-center">
                 <FileText className="w-5 h-5 mr-2" />
                 Resume/CV Upload
               </label>

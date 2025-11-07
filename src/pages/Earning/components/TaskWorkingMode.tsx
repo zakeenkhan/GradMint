@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { X, Clock, AlertTriangle, FileText, Upload, Github } from 'lucide-react';
+import { X, Clock, AlertTriangle, Upload, Github } from 'lucide-react';
 
 interface Task {
   id: number;
@@ -181,7 +181,7 @@ const TaskWorkingMode: React.FC<TaskWorkingModeProps> = ({
 
                 {/* GitHub Link */}
                 <div>
-                  <label className="block text-sm font-semibold text-[#071952] mb-2 flex items-center">
+                  <label className="flex text-sm font-semibold text-[#071952] mb-2 items-center">
                     <Github className="w-4 h-4 mr-1" />
                     GitHub Repository Link
                   </label>

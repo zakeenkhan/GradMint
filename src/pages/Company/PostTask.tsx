@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Plus, DollarSign, Clock, Calendar, Tag } from 'lucide-react';
+import { Plus, DollarSign, Clock, Calendar, Tag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import BackButton from '../../components/BackButton';
 

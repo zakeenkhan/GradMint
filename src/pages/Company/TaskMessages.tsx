@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Paperclip, ArrowLeft, CheckCircle, Clock } from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Send, Paperclip, CheckCircle, Clock } from 'lucide-react';
 import BackButton from '../../components/BackButton';
 
 interface Message {
@@ -14,8 +13,6 @@ interface Message {
 }
 
 const TaskMessages: React.FC = () => {
-  const navigate = useNavigate();
-  const { taskId, bidId } = useParams();
   const [newMessage, setNewMessage] = useState('');
   const [messages, setMessages] = useState<Message[]>([
     {

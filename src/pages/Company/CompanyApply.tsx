@@ -8,7 +8,7 @@ import { useNavigate, useParams, useLocation } from 'react-router-dom';
 
 const CompanyApply: React.FC = () => {
   const navigate = useNavigate();
-  const { companyId, roleId } = useParams();
+  const { companyId } = useParams();
   const location = useLocation();
   const { company, role } = (location as any).state || {};
 
