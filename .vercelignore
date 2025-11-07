@@ -1,0 +1,14 @@
+# Exclude unnecessary files from Vercel uploads
+node_modules/
+.git/
+.vscode/
+.eslintrc*
+.prettier*
+*.log
+coverage/
+.tmp/
+.cache/
+**/*.test.*
+**/__tests__/
+**/__mocks__/
+.storybook/
