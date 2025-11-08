@@ -102,21 +102,21 @@ const SkillSelection: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
           <div className="w-16 h-16 bg-mint-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <Target className="w-8 h-8 text-mint-600" />
           </div>
-          <h1 className="text-4xl font-poppins font-bold text-navy-900 mb-4">
+          <h1 className="text-3xl sm:text-4xl font-poppins font-bold text-navy-900 mb-3 sm:mb-4">
             Choose Your Skill Assessment
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
             Select the technology skill you want to be evaluated on. Each assessment contains 25 questions 
             covering conceptual knowledge, understanding, and practical implementation.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-8">
           {availableSkills.map((skill, index) => (
             <motion.div
               key={skill.id}
@@ -125,26 +125,26 @@ const SkillSelection: React.FC = () => {
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -5 }}
               onClick={() => handleSkillSelect(skill.id)}
-              className={`bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 cursor-pointer border-2 ${
+              className={`bg-white rounded-xl p-3 sm:p-5 shadow-sm hover:shadow-lg transition-all duration-200 cursor-pointer border-2 overflow-hidden min-w-0 flex flex-col h-full ${
                 selectedSkill === skill.id 
                   ? 'border-mint-500 ring-2 ring-mint-200' 
                   : 'border-gray-200 hover:border-mint-300'
               }`}
             >
-              <div className={`w-12 h-12 ${skill.color} rounded-lg flex items-center justify-center mb-4`}>
-                <skill.icon className="w-6 h-6 text-white" />
+              <div className={`w-8 h-8 sm:w-12 sm:h-12 ${skill.color} rounded-lg flex items-center justify-center mb-2 sm:mb-3`}>
+                <skill.icon className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
               </div>
-              <h3 className="text-lg font-semibold text-navy-900 mb-2">
+              <h3 className="text-sm sm:text-base font-semibold text-navy-900 mb-1 sm:mb-1.5 line-clamp-2">
                 {skill.name}
               </h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-600 leading-snug line-clamp-2 sm:line-clamp-2 break-words hyphens-auto">
                 {skill.description}
               </p>
               {selectedSkill === skill.id && (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="mt-4 flex items-center text-mint-600 text-sm font-medium"
+                  className="mt-2 sm:mt-3 flex items-center text-mint-600 text-xs sm:text-sm font-medium"
                 >
                   <div className="w-2 h-2 bg-mint-600 rounded-full mr-2" />
                   Selected

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useAuth } from '../../contexts/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   User,
@@ -61,6 +62,8 @@ interface EarningRecord {
 
 const UserProfile: React.FC = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const userKey = (user as any)?.id || (user as any)?.email || 'anon';
   const [activeTab, setActiveTab] = useState<'overview' | 'courses' | 'certificates' | 'earnings' | 'settings'>('overview');
   const [userData, setUserData] = useState<UserData | null>(null);
   const [purchasedCourses, setPurchasedCourses] = useState<PurchasedCourse[]>([]);
@@ -98,10 +101,16 @@ const UserProfile: React.FC = () => {
       localStorage.setItem('userData', JSON.stringify(defaultUser));
     }
 
-    // Load purchased courses
-    const storedCourses = localStorage.getItem('purchasedCourses');
-    if (storedCourses) {
-      setPurchasedCourses(JSON.parse(storedCourses));
+    const perUserKey = `purchasedCourses_${userKey}`;
+    const perUserCourses = localStorage.getItem(perUserKey);
+    if (perUserCourses) {
+      setPurchasedCourses(JSON.parse(perUserCourses));
+    } else {
+      const last = localStorage.getItem('lastPurchaseUser');
+      if (last && last === String(userKey)) {
+        const legacy = localStorage.getItem('purchasedCourses');
+        if (legacy) setPurchasedCourses(JSON.parse(legacy));
+      }
     }
 
     // Load certificates
@@ -135,7 +144,7 @@ const UserProfile: React.FC = () => {
       setEarnings(sampleEarnings);
       localStorage.setItem('userEarnings', JSON.stringify(sampleEarnings));
     }
-  }, []);
+  }, [userKey]);
 
   const saveUser = (next: UserData) => {
     setUserData(next);
@@ -156,7 +165,7 @@ const UserProfile: React.FC = () => {
 
   const saveCourses = (list: PurchasedCourse[]) => {
     setPurchasedCourses(list);
-    try { localStorage.setItem('purchasedCourses', JSON.stringify(list)); } catch {}
+    try { localStorage.setItem(`purchasedCourses_${userKey}`, JSON.stringify(list)); } catch {}
   };
 
   const handleAddCourse = () => {
@@ -264,19 +273,19 @@ const UserProfile: React.FC = () => {
 
   const renderCourses = () => (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h3 className="text-xl font-bold text-gray-900">My Courses</h3>
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+        <h3 className="text-lg sm:text-xl font-bold text-gray-900">My Courses</h3>
+        <div className="flex flex-wrap items-center gap-2 mt-1 sm:mt-0">
           <button
             onClick={() => setShowAddCourseModal(true)}
-            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
+            className="px-3 py-2 sm:px-4 sm:py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             Add Course
           </button>
           <button
             onClick={() => navigate('/courses')}
-            className="bg-mint-600 text-white px-4 py-2 rounded-lg hover:bg-mint-700 transition-colors"
+            className="bg-mint-600 text-white px-3 py-2 sm:px-4 sm:py-2 text-sm rounded-lg hover:bg-mint-700 transition-colors"
           >
             Browse More Courses
           </button>
@@ -302,7 +311,7 @@ const UserProfile: React.FC = () => {
               whileHover={{ y: -5 }}
               className="bg-white rounded-2xl shadow-lg overflow-hidden"
             >
-              <div className="h-48 bg-gradient-to-br from-mint-400 to-blue-500 p-6 text-white relative">
+              <div className="h-40 sm:h-48 bg-gradient-to-br from-mint-400 to-blue-500 p-6 text-white relative">
                 <div className="absolute top-4 right-4">
                   <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                     course.status === 'completed' ? 'bg-green-500' :
@@ -327,24 +336,24 @@ const UserProfile: React.FC = () => {
                 <p className="text-sm text-gray-600 mb-4">
                   Purchased: {new Date(course.purchaseDate).toLocaleDateString()}
                 </p>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => navigate(`/course-detail/${course.courseId}`)}
-                    className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center justify-center gap-2"
+                    className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center justify-center gap-2"
                   >
                     <Eye className="w-4 h-4" />
                     View
                   </button>
                   <button
                     onClick={() => navigate(`/courses/${course.courseId}/lesson/1`)}
-                    className="flex-1 bg-mint-600 text-white py-2 rounded-lg hover:bg-mint-700 transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 bg-mint-600 text-white py-2 rounded-lg hover:bg-mint-700 transition-colors flex items-center justify-center gap-2 text-sm"
                   >
                     <Play className="w-4 h-4" />
                     {course.status === 'not-started' ? 'Start' : 'Continue'}
                   </button>
                   <button
                     onClick={() => handleDeleteCourse(course.courseId)}
-                    className="px-3 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors flex items-center justify-center"
+                    className="px-3 py-2 text-sm bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors flex items-center justify-center"
                     title="Delete course"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -352,7 +361,7 @@ const UserProfile: React.FC = () => {
                   {course.status === 'completed' && course.certificateId && (
                     <button
                       onClick={() => navigate(`/certificates/${course.certificateId}`)}
-                      className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+                      className="px-3 py-2 text-sm bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
                     >
                       <Award className="w-4 h-4" />
                     </button>
@@ -518,13 +527,13 @@ const UserProfile: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="container mx-auto px-4 max-w-7xl">
+    <div className="min-h-screen bg-gray-50 py-6 sm:py-8">
+      <div className="container mx-auto px-3 sm:px-4 max-w-7xl">
         <BackButton fallbackPath="/learning" />
         
         {/* Profile Header */}
-        <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
-          <div className="flex items-center gap-6">
+        <div className="bg-white rounded-2xl shadow-lg p-4 sm:p-6 md:p-8 mb-6 sm:mb-8 overflow-hidden">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
             <div className="relative group">
               <div className="w-24 h-24 rounded-full border-4 border-white bg-gradient-to-br from-mint-500 to-blue-600 overflow-hidden flex items-center justify-center text-white text-2xl font-bold">
                 {userData.avatar ? (
@@ -541,15 +550,15 @@ const UserProfile: React.FC = () => {
               </button>
               <input ref={avatarInputRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarSelected} />
             </div>
-            <div className="flex-1">
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">{userData.name}</h1>
+            <div className="flex-1 w-full">
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">{userData.name}</h1>
               <p className="text-gray-600 mb-1">{userData.profession}</p>
               <p className="text-sm text-gray-500">Member since {new Date(userData.joinDate).toLocaleDateString()}</p>
             </div>
-            <div className="text-right">
+            <div className="w-full sm:w-auto sm:text-right mt-3 sm:mt-0">
               <p className="text-sm text-gray-600">Learning Progress</p>
               <div className="flex items-center gap-2 mt-1">
-                <div className="w-32 bg-gray-200 rounded-full h-2">
+                <div className="w-full sm:w-32 bg-gray-200 rounded-full h-2 overflow-hidden">
                   <div
                     className="bg-mint-600 h-2 rounded-full"
                     style={{ width: `${(completedCourses / Math.max(purchasedCourses.length, 1)) * 100}%` }}
@@ -564,8 +573,8 @@ const UserProfile: React.FC = () => {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="bg-white rounded-2xl shadow-lg mb-8">
-          <div className="flex overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-lg mb-6 sm:mb-8">
+          <div className="flex overflow-x-auto px-2 sm:px-4">
             {tabs.map((tab) => (
               <button
                 key={tab.id}

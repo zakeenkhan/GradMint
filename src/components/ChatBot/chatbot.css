@@ -352,13 +352,101 @@
 }
 
 /* ===========================
+   RESPONSIVE (MOBILE)
+   =========================== */
+@media (max-width: 480px) {
+  .chatbot-float-button {
+    bottom: 16px;
+    right: 16px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .chatbot-window {
+    bottom: 12px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    height: 72vh;
+    max-height: 82vh;
+    border-radius: 14px;
+  }
+
+  .chatbot-header {
+    padding: 16px;
+  }
+
+  .chatbot-title {
+    font-size: 17px;
+  }
+
+  .chatbot-subtitle {
+    font-size: 13px;
+  }
+
+  .chatbot-avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .chatbot-messages {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .chatbot-message-bubble {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .chatbot-message-time {
+    font-size: 12px;
+  }
+
+  .chatbot-quick-replies {
+    padding: 10px 16px;
+    gap: 6px;
+  }
+
+  .chatbot-quick-reply-btn {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .chatbot-input-container {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .chatbot-input {
+    font-size: 16px;
+    padding: 12px 16px;
+  }
+
+  .chatbot-send-btn {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Ultra-small devices */
+@media (max-width: 360px) {
+  .chatbot-window {
+    height: 68vh;
+    max-height: 78vh;
+  }
+  .chatbot-title { font-size: 16px; }
+  .chatbot-subtitle { font-size: 12px; }
+  .chatbot-message-bubble { font-size: 14px; }
+}
+
+/* ===========================
    RESPONSIVE DESIGN
    =========================== */
 @media (max-width: 640px) {
   .chatbot-window {
-    width: min(92vw, 360px);
-    height: 60vh;
-    max-height: 68vh;
+    width: calc(100vw - 24px);
+    height: 72vh;
+    max-height: 82vh;
     bottom: 12px;
     right: 12px;
   }

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useAuth } from '../../contexts/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CreditCard,
@@ -9,13 +10,9 @@ import {
   Smartphone,
   Building,
   Wallet,
-  AlertCircle,
   Clock,
   Star,
-  Users,
-  BookOpen,
-  Award,
-  Download
+  Users
 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -41,6 +38,8 @@ interface PaymentMethod {
 }
 
 const PaymentSystem: React.FC = () => {
+  const { user } = useAuth();
+  const userKey = (user as any)?.id || (user as any)?.email || 'anon';
   const navigate = useNavigate();
   const { courseId } = useParams();
   
@@ -121,16 +120,18 @@ const PaymentSystem: React.FC = () => {
       setIsProcessing(false);
       setPaymentComplete(true);
       
-      // Add course to enrolled courses
-      const enrolledCourses = JSON.parse(localStorage.getItem('enrolledCourses') || '[]');
+      // Add course to enrolled courses (per-user)
+      const enrolledKey = `enrolledCourses_${userKey}`;
+      const enrolledCourses = JSON.parse(localStorage.getItem(enrolledKey) || '[]');
       const courseIdNum = parseInt(courseId || '1');
       if (!enrolledCourses.includes(courseIdNum)) {
         enrolledCourses.push(courseIdNum);
-        localStorage.setItem('enrolledCourses', JSON.stringify(enrolledCourses));
+        localStorage.setItem(enrolledKey, JSON.stringify(enrolledCourses));
       }
       
-      // Store purchase in localStorage (in real app, save to database)
-      const purchasedCourses = JSON.parse(localStorage.getItem('purchasedCourses') || '[]');
+      // Store purchase in localStorage per-user (in real app, save to database)
+      const purchasedKey = `purchasedCourses_${userKey}`;
+      const purchasedCourses = JSON.parse(localStorage.getItem(purchasedKey) || '[]');
       const newPurchase = {
         courseId: course.id,
         title: course.title,
@@ -140,7 +141,9 @@ const PaymentSystem: React.FC = () => {
         status: 'completed'
       };
       purchasedCourses.push(newPurchase);
-      localStorage.setItem('purchasedCourses', JSON.stringify(purchasedCourses));
+      localStorage.setItem(purchasedKey, JSON.stringify(purchasedCourses));
+      // Track last purchaser for safe legacy handling
+      try { localStorage.setItem('lastPurchaseUser', String(userKey)); } catch {}
       
     }, 3000);
   };

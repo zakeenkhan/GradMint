@@ -183,20 +183,22 @@ const CommunityHub: React.FC = () => {
   const ForumsTab = () => (
     <div className="space-y-6">
       {/* Category Filter */}
-      <div className="flex flex-wrap gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {forumCategories.map((category) => (
           <button
             key={category.id}
             onClick={() => setSelectedCategory(category.id)}
-            className={`flex items-center px-4 py-2 rounded-lg transition-colors ${
+            className={`flex items-center justify-center sm:justify-start w-full px-4 py-2 rounded-lg transition-colors ${
               selectedCategory === category.id
                 ? 'bg-mint-600 text-white'
                 : 'bg-white text-gray-700 hover:bg-gray-50 border'
             }`}
           >
             <category.icon className="w-4 h-4 mr-2" />
-            {category.name}
-            <span className={`ml-2 px-2 py-0.5 text-xs rounded-full ${
+            <span className="truncate">
+              {category.name}
+            </span>
+            <span className={`ml-2 px-2 py-0.5 text-xs rounded-full whitespace-nowrap ${
               selectedCategory === category.id
                 ? 'bg-white/20 text-white'
                 : 'bg-gray-100 text-gray-600'
@@ -280,8 +282,8 @@ const CommunityHub: React.FC = () => {
               </div>
             </div>
 
-            <h3 className="text-lg font-semibold mb-2">{post.title}</h3>
-            <p className="text-gray-700 mb-4">{post.content}</p>
+            <h3 className="text-lg font-semibold mb-2 break-words">{post.title}</h3>
+            <p className="text-gray-700 mb-4 break-words whitespace-normal">{post.content}</p>
 
             <div className="flex flex-wrap gap-2 mb-4">
               {post.tags.map((tag) => (

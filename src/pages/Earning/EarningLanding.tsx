@@ -5,21 +5,16 @@ import {
   CheckCircle, 
   AlertTriangle, 
   Clock, 
-  DollarSign, 
   Target, 
   Award, 
   User, 
   Wallet, 
-  Bell, 
   ChevronRight,
-  Play,
   Eye,
   BookOpen,
   Briefcase,
-  TrendingUp,
   Shield,
-  HelpCircle,
-  MessageCircle
+  HelpCircle
 } from 'lucide-react';
 import ScrollButton from '../../components/ScrollButton';
 
@@ -121,7 +116,7 @@ const EarningLanding: React.FC = () => {
       <motion.header 
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="sticky top-0 z-[100] bg-white/95 backdrop-blur-sm border-b border-gray-200"
+        className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-gray-200"
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
@@ -373,7 +368,7 @@ const EarningLanding: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {[
               { icon: BookOpen, title: 'Evaluate', desc: 'Pass skill assessment' },
               { icon: Target, title: 'Task Flow', desc: '20 staged tasks' },
@@ -388,11 +383,11 @@ const EarningLanding: React.FC = () => {
                 transition={{ delay: index * 0.1 }}
                 className="text-center relative"
               >
-                <div className="w-16 h-16 bg-mint-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <step.icon className="w-8 h-8 text-mint-600" />
+                <div className="w-12 h-12 md:w-16 md:h-16 bg-mint-100 rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4">
+                  <step.icon className="w-6 h-6 md:w-8 md:h-8 text-mint-600" />
                 </div>
-                <h3 className="text-lg font-semibold text-navy-900 mb-2">{step.title}</h3>
-                <p className="text-gray-600 text-sm">{step.desc}</p>
+                <h3 className="text-base md:text-lg font-semibold text-navy-900 mb-1.5 md:mb-2">{step.title}</h3>
+                <p className="text-gray-600 text-xs md:text-sm">{step.desc}</p>
                 
                 {index < 3 && (
                   <div className="hidden md:block absolute top-8 left-full w-full">
@@ -425,7 +420,7 @@ const EarningLanding: React.FC = () => {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             {[
               { icon: BookOpen, title: 'Evaluation Test Rules', desc: 'Learn about assessment criteria' },
               { icon: Target, title: 'Task Marketplace', desc: 'Browse available tasks' },
@@ -441,13 +436,13 @@ const EarningLanding: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+                className="bg-white rounded-xl p-3 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
               >
-                <div className="w-12 h-12 bg-mint-100 rounded-lg flex items-center justify-center mb-4">
-                  <item.icon className="w-6 h-6 text-mint-600" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-mint-100 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
+                  <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-mint-600" />
                 </div>
-                <h3 className="text-lg font-semibold text-navy-900 mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm">{item.desc}</p>
+                <h3 className="text-base sm:text-lg font-semibold text-navy-900 mb-1.5 sm:mb-2">{item.title}</h3>
+                <p className="text-gray-600 text-xs sm:text-sm">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -521,7 +516,7 @@ const EarningLanding: React.FC = () => {
       </section>
 
       {/* Rules & Warnings Panel */}
-      <section className="py-16 bg-red-50">
+      <section className="py-12 sm:py-16 bg-red-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -529,39 +524,39 @@ const EarningLanding: React.FC = () => {
             viewport={{ once: true }}
             className="max-w-4xl mx-auto"
           >
-            <div className="bg-white rounded-xl border-l-4 border-red-500 p-8">
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-6 h-6 text-red-600" />
+            <div className="bg-white rounded-xl border-l-4 border-red-500 p-4 sm:p-8">
+              <div className="flex items-start space-x-3 sm:space-x-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Shield className="w-5 h-5 sm:w-6 sm:h-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-red-900 mb-4">Important: Evaluation Rules</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-red-900 mb-3 sm:mb-4">Important: Evaluation Rules</h3>
                   
-                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-                    <p className="text-red-800 font-semibold">
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6">
+                    <p className="text-red-800 text-sm sm:text-base font-semibold">
                       ⚠️ Keep this window active. Switching or minimizing will cancel your attempt.
                     </p>
                   </div>
 
-                  <div className="space-y-4 text-gray-700">
-                    <div className="flex items-start space-x-3">
+                  <div className="space-y-3 sm:space-y-4 text-gray-700">
+                    <div className="flex items-start space-x-2 sm:space-x-3">
                       <div className="w-2 h-2 bg-mint-600 rounded-full mt-2 flex-shrink-0"></div>
-                      <p><strong>Test Format:</strong> 10 MCQs, 10 theory questions, 5 practical challenges</p>
+                      <p className="text-sm sm:text-base"><strong>Test Format:</strong> 10 MCQs, 10 theory questions, 5 practical challenges</p>
                     </div>
-                    <div className="flex items-start space-x-3">
+                    <div className="flex items-start space-x-2 sm:space-x-3">
                       <div className="w-2 h-2 bg-mint-600 rounded-full mt-2 flex-shrink-0"></div>
-                      <p>
+                      <p className="text-sm sm:text-base">
                         <strong>Time Limit:</strong> 120 minutes overall cap.
                         Per-question limits: MCQ 1 min each (≈10 min total), Theory 5 min each (≈50 min total), Practical 15 min each (≈75 min total).
                       </p>
                     </div>
-                    <div className="flex items-start space-x-3">
+                    <div className="flex items-start space-x-2 sm:space-x-3">
                       <div className="w-2 h-2 bg-mint-600 rounded-full mt-2 flex-shrink-0"></div>
-                      <p><strong>Passing Score:</strong> 80% minimum in both sections</p>
+                      <p className="text-sm sm:text-base"><strong>Passing Score:</strong> 80% minimum in both sections</p>
                     </div>
-                    <div className="flex items-start space-x-3">
+                    <div className="flex items-start space-x-2 sm:space-x-3">
                       <div className="w-2 h-2 bg-mint-600 rounded-full mt-2 flex-shrink-0"></div>
-                      <p><strong>Retake Policy:</strong> Wait 3 days before retaking if failed</p>
+                      <p className="text-sm sm:text-base"><strong>Retake Policy:</strong> Wait 3 days before retaking if failed</p>
                     </div>
                   </div>
                 </div>
@@ -571,17 +566,6 @@ const EarningLanding: React.FC = () => {
         </div>
       </section>
 
-        {/* Chatbot Quick Link */}
-        <motion.button
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 1, type: "spring" }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          className="fixed bottom-6 right-6 w-14 h-14 bg-mint-600 rounded-full flex items-center justify-center shadow-lg hover:bg-mint-700 transition-colors z-50"
-        >
-          <MessageCircle className="w-6 h-6 text-white" />
-        </motion.button>
       <ScrollButton />
     </div>
   );

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  X, MapPin, Mail, Phone, Award, Star, ExternalLink, Github, 
+  X, ArrowLeft, MapPin, Mail, Phone, Award, Star, ExternalLink, Github, 
   Linkedin, FileText, DollarSign, CheckCircle, Download, Eye 
 } from 'lucide-react';
 
@@ -73,11 +73,17 @@ const CandidateProfileView: React.FC<CandidateProfileViewProps> = ({
         initial={{ scale: 0.95, y: 20 }}
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.95, y: 20 }}
-        className="bg-white rounded-2xl max-w-5xl w-full my-8"
+        className="bg-white rounded-2xl max-w-5xl w-full my-8 mx-auto max-h-[90vh] overflow-y-auto overflow-x-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="relative h-32 bg-gradient-to-r from-mint-500 to-mint-600 rounded-t-2xl">
+          <button
+            onClick={onClose}
+            className="absolute top-4 left-4 p-2 bg-white/20 hover:bg-white/30 rounded-lg text-white transition-colors"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
           <button
             onClick={onClose}
             className="absolute top-4 right-4 p-2 bg-white/20 hover:bg-white/30 rounded-lg text-white transition-colors"
@@ -86,10 +92,10 @@ const CandidateProfileView: React.FC<CandidateProfileViewProps> = ({
           </button>
         </div>
 
-        <div className="px-8 pb-8">
+        <div className="px-4 sm:px-8 pb-8">
           {/* Profile Header */}
-          <div className="flex flex-col md:flex-row items-start md:items-end -mt-16 mb-6">
-            <div className="w-32 h-32 rounded-full border-4 border-white bg-gray-200 overflow-hidden">
+          <div className="flex flex-col md:flex-row items-start md:items-end mt-0 md:-mt-16 mb-6">
+            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white bg-gray-200 overflow-hidden relative z-10 mx-auto md:mx-0">
               {candidate.avatar ? (
                 <img src={candidate.avatar} alt={candidate.name} className="w-full h-full object-cover" />
               ) : (
@@ -103,7 +109,7 @@ const CandidateProfileView: React.FC<CandidateProfileViewProps> = ({
               <div className="flex items-start justify-between">
                 <div>
                   <div className="flex items-center gap-3">
-                    <h1 className="text-3xl font-bold text-gray-900">{candidate.name}</h1>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 break-words">{candidate.name}</h1>
                     {isGMCertified && (
                       <span className="px-3 py-1 bg-gradient-to-r from-mint-500 to-mint-600 text-white text-sm font-semibold rounded-full flex items-center gap-1">
                         <CheckCircle className="w-4 h-4" />
@@ -127,7 +133,7 @@ const CandidateProfileView: React.FC<CandidateProfileViewProps> = ({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-3 mb-6">
+          <div className="flex flex-wrap gap-2 sm:gap-3 mb-6">
             {onContact && (
               <button
                 onClick={onContact}
@@ -184,24 +190,24 @@ const CandidateProfileView: React.FC<CandidateProfileViewProps> = ({
               {/* Certificates */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-3">Certificates ({candidate.certificates.length})</h3>
-                <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
                   {candidate.certificates.map((cert) => (
-                    <div key={cert.id} className="border rounded-lg p-4 hover:shadow-md transition-shadow">
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-2">
-                          <Award className="w-5 h-5 text-mint-600" />
-                          <div>
-                            <h4 className="font-semibold text-gray-900">{cert.title}</h4>
-                            <p className="text-sm text-gray-600">Issued: {new Date(cert.issueDate).toLocaleDateString()}</p>
+                    <div key={cert.id} className="border rounded-lg p-3 hover:shadow-md transition-shadow">
+                      <div className="flex items-start justify-between gap-2 min-w-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Award className="w-4 h-4 text-mint-600" />
+                          <div className="min-w-0">
+                            <h4 className="font-semibold text-gray-900 text-sm break-words">{cert.title}</h4>
+                            <p className="text-xs text-gray-600 truncate">{new Date(cert.issueDate).toLocaleDateString()}</p>
                           </div>
                         </div>
                         <a
                           href={cert.verificationUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 text-sm text-mint-600 hover:text-mint-700"
+                          className="flex items-center gap-1 text-xs text-mint-600 hover:text-mint-700 flex-shrink-0"
                         >
-                          <ExternalLink className="w-4 h-4" />
+                          <ExternalLink className="w-3 h-3" />
                           Verify
                         </a>
                       </div>
@@ -213,23 +219,19 @@ const CandidateProfileView: React.FC<CandidateProfileViewProps> = ({
               {/* Completed Tasks */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-3">Completed Tasks ({candidate.taskProofs.length})</h3>
-                <div className="space-y-3">
-                  {candidate.taskProofs.slice(0, 5).map((task) => (
-                    <div key={task.id} className="border rounded-lg p-4">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <h4 className="font-semibold text-gray-900">{task.title}</h4>
-                          <p className="text-sm text-gray-600 mt-1">{task.description}</p>
-                          <div className="flex items-center gap-4 mt-2 text-sm">
-                            <span className="flex items-center gap-1 text-green-600 font-semibold">
-                              <DollarSign className="w-4 h-4" />
-                              PKR {task.payout.toLocaleString()}
-                            </span>
-                            <span className="text-gray-500">
-                              {new Date(task.completionDate).toLocaleDateString()}
-                            </span>
-                          </div>
-                        </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {candidate.taskProofs.slice(0, 6).map((task) => (
+                    <div key={task.id} className="border rounded-lg p-3">
+                      <h4 className="font-semibold text-gray-900 text-sm">{task.title}</h4>
+                      <p className="text-xs text-gray-600 mt-1 line-clamp-2">{task.description}</p>
+                      <div className="flex items-center justify-between mt-2 text-xs">
+                        <span className="flex items-center gap-1 text-green-600 font-semibold">
+                          <DollarSign className="w-3 h-3" />
+                          {task.payout.toLocaleString()}
+                        </span>
+                        <span className="text-gray-500">
+                          {new Date(task.completionDate).toLocaleDateString()}
+                        </span>
                       </div>
                     </div>
                   ))}
@@ -239,18 +241,18 @@ const CandidateProfileView: React.FC<CandidateProfileViewProps> = ({
               {/* Projects */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-3">Projects ({candidate.projects.length})</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-2 gap-3">
                   {candidate.projects.map((project) => (
-                    <div key={project.id} className="border rounded-lg p-4 hover:shadow-md transition-shadow">
-                      <h4 className="font-semibold text-gray-900 mb-2">{project.title}</h4>
-                      <p className="text-sm text-gray-600 mb-3">{project.description}</p>
+                    <div key={project.id} className="border rounded-lg p-3 hover:shadow-md transition-shadow">
+                      <h4 className="font-semibold text-gray-900 mb-1 text-sm">{project.title}</h4>
+                      <p className="text-xs text-gray-600 mb-2 line-clamp-2">{project.description}</p>
                       <div className="flex items-center gap-2">
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-sm text-mint-600 hover:text-mint-700"
+                            className="flex items-center gap-1 text-xs text-mint-600 hover:text-mint-700"
                           >
                             <Eye className="w-3 h-3" />
                             Live
@@ -261,7 +263,7 @@ const CandidateProfileView: React.FC<CandidateProfileViewProps> = ({
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-sm text-gray-600 hover:text-gray-800"
+                            className="flex items-center gap-1 text-xs text-gray-600 hover:text-gray-800"
                           >
                             <Github className="w-4 h-4" />
                             Code

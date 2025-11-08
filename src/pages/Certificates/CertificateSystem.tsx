@@ -263,7 +263,7 @@ const CertificateSystem: React.FC = () => {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="w-full md:w-auto px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500"
+          className="block w-full md:w-56 max-w-full min-w-0 px-3 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500"
         >
           <option value="newest">Newest First</option>
           <option value="oldest">Oldest First</option>
@@ -422,18 +422,18 @@ const CertificateSystem: React.FC = () => {
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Certificate Verification ID
           </label>
-          <div className="flex gap-3">
+          <div className="flex flex-col sm:flex-row gap-3">
             <input
               type="text"
               value={verificationId}
               onChange={(e) => setVerificationId(e.target.value)}
               placeholder="GM-REACT-2024-001-ABC123"
-              className="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 font-mono"
+              className="flex-1 min-w-0 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 font-mono"
             />
             <button
               onClick={handleVerification}
               disabled={isVerifying || !verificationId.trim()}
-              className="bg-mint-600 text-white px-6 py-3 rounded-lg hover:bg-mint-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+              className="w-full sm:w-auto bg-mint-600 text-white px-5 sm:px-6 py-3 rounded-lg hover:bg-mint-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shrink-0"
             >
               {isVerifying ? (
                 <RefreshCw className="w-5 h-5 animate-spin" />

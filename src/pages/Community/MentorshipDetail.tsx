@@ -79,22 +79,22 @@ const MentorshipDetail: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               className="bg-white rounded-xl shadow-lg p-6"
             >
-              <div className="flex items-start gap-6 mb-6">
-                <div className="w-24 h-24 bg-gradient-to-br from-mint-500 to-mint-600 rounded-full flex items-center justify-center text-white text-3xl font-bold">
+              <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mb-6">
+                <div className="w-16 h-16 sm:w-24 sm:h-24 bg-gradient-to-br from-mint-500 to-mint-600 rounded-full flex items-center justify-center text-white text-2xl sm:text-3xl font-bold">
                   {mentor.name.charAt(0)}
                 </div>
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-2">
-                    <h1 className="text-3xl font-bold text-gray-900">{mentor.name}</h1>
+                  <div className="flex items-center gap-2 mb-2 flex-wrap">
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 break-words">{mentor.name}</h1>
                     {mentor.verified && (
                       <CheckCircle className="w-6 h-6 text-blue-500" />
                     )}
                   </div>
-                  <p className="text-xl text-gray-700 mb-1">{mentor.title}</p>
+                  <p className="text-lg sm:text-xl text-gray-700 mb-1 break-words">{mentor.title}</p>
                   {mentor.company && (
-                    <p className="text-gray-600 mb-3">at {mentor.company}</p>
+                    <p className="text-gray-600 mb-3 break-words">at {mentor.company}</p>
                   )}
-                  <div className="flex items-center gap-4 text-sm">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm">
                     <div className="flex items-center gap-1">
                       <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
                       <span className="font-semibold">{mentor.rating}</span>
@@ -116,7 +116,7 @@ const MentorshipDetail: React.FC = () => {
               {/* About */}
               <div className="mb-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-3">About</h3>
-                <p className="text-gray-700 leading-relaxed">{mentor.bio}</p>
+                <p className="text-gray-700 leading-relaxed break-words whitespace-normal">{mentor.bio}</p>
               </div>
 
               {/* Expertise */}
@@ -132,33 +132,33 @@ const MentorshipDetail: React.FC = () => {
               </div>
 
               {/* Details */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="flex items-center gap-3 text-gray-700">
+              <div className="grid grid-cols-2 md:grid-cols-2 gap-3 sm:gap-4 mb-6">
+                <div className="flex items-center gap-2 sm:gap-3 text-gray-700">
                   <GraduationCap className="w-5 h-5 text-gray-400" />
                   <div>
                     <p className="text-sm text-gray-500">Education</p>
-                    <p className="font-medium">{mentor.education}</p>
+                    <p className="font-medium break-words">{mentor.education}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 text-gray-700">
+                <div className="flex items-center gap-2 sm:gap-3 text-gray-700">
                   <Briefcase className="w-5 h-5 text-gray-400" />
                   <div>
                     <p className="text-sm text-gray-500">Experience</p>
                     <p className="font-medium">{mentor.yearsOfExperience} years</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 text-gray-700">
+                <div className="flex items-center gap-2 sm:gap-3 text-gray-700">
                   <MapPin className="w-5 h-5 text-gray-400" />
                   <div>
                     <p className="text-sm text-gray-500">Location</p>
-                    <p className="font-medium">{mentor.location}</p>
+                    <p className="font-medium break-words">{mentor.location}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 text-gray-700">
+                <div className="flex items-center gap-2 sm:gap-3 text-gray-700">
                   <Languages className="w-5 h-5 text-gray-400" />
                   <div>
                     <p className="text-sm text-gray-500">Languages</p>
-                    <p className="font-medium">{mentor.languages.join(', ')}</p>
+                    <p className="font-medium break-words">{mentor.languages.join(', ')}</p>
                   </div>
                 </div>
               </div>

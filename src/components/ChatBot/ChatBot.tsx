@@ -102,17 +102,47 @@ const ChatBot: React.FC = () => {
 
   // Find best matching response from knowledge base
   const findResponse = (userInput: string): string => {
-    const input = userInput.toLowerCase().trim();
-    
-    // Find the best match
+    const normalize = (s: string) => s.toLowerCase().replace(/[\p{P}\p{S}]+/gu, ' ').replace(/\s+/g, ' ').trim();
+    const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const input = normalize(userInput);
+
+    let bestScore = 0;
+    let bestAnswer = "";
+
     for (const entry of knowledgeBase) {
-      if (entry.keywords.some(keyword => input.includes(keyword))) {
-        return entry.answer;
+      let score = 0;
+      let maxSpecificity = 0; // tracks longest exact phrase match
+
+      for (const rawKw of entry.keywords) {
+        const kw = normalize(rawKw);
+        if (!kw) continue;
+
+        const wordCount = kw.split(' ').length;
+        const len = kw.length;
+        const boundary = new RegExp(`\\b${escapeRegExp(kw)}\\b`, 'i');
+
+        if (boundary.test(input)) {
+          // Exact phrase with word boundaries: heavily weighted by specificity
+          score += 100 * wordCount + len;
+          maxSpecificity = Math.max(maxSpecificity, len);
+        } else if (input.includes(kw)) {
+          // Partial include: lower weight
+          score += 10 * wordCount + Math.min(len, 10);
+        }
+      }
+
+      // Favor entries with higher specificity when scores tie
+      const tieBreaker = maxSpecificity;
+      const finalScore = score * 1000 + tieBreaker; // pack tie-breaker
+
+      if (finalScore > bestScore) {
+        bestScore = finalScore;
+        bestAnswer = entry.answer;
       }
     }
-    
-    // Default response if no match found
-    return "I'm not sure yet, but I can help guide you! You can explore our main pages or ask about our programs, enrollment, earning opportunities, or contact support. 😊";
+
+    if (bestAnswer) return bestAnswer;
+    return "I can help guide you! You can explore our main pages or ask about our programs, enrollment, earning opportunities, or contact support. 😊";
   };
 
   // Handle sending a message
@@ -286,7 +316,12 @@ const ChatBot: React.FC = () => {
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSendMessage();
+                  }
+                }}
                 placeholder="Type your message..."
                 className="chatbot-input"
               />

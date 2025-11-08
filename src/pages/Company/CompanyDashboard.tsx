@@ -20,6 +20,7 @@ interface Applicant {
   appliedDate: string;
   status: 'pending' | 'shortlisted' | 'interviewed' | 'hired' | 'rejected';
   coverNote: string;
+  interviewAt?: string;
 }
 
 const CompanyDashboard: React.FC = () => {
@@ -35,7 +36,7 @@ const CompanyDashboard: React.FC = () => {
     paymentBalance: 85000
   };
 
-  const applicants: Applicant[] = [
+  const [applicants, setApplicants] = useState<Applicant[]>([
     {
       id: 'APP001',
       name: 'Ahmed Hassan',
@@ -61,16 +62,45 @@ const CompanyDashboard: React.FC = () => {
       status: 'pending',
       coverNote: 'Fresh graduate with strong foundation in modern web technologies.'
     }
-  ];
+  ]);
+
+  // UI state for actions
+  const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [messageModal, setMessageModal] = useState<{ open: boolean; target?: { id: string; name: string; email: string } }>({ open: false });
+  const [interviewModal, setInterviewModal] = useState<{ open: boolean; target?: Applicant }>({ open: false });
+
+  const notify = (message: string) => {
+    setToast({ type: 'success', message });
+    setTimeout(() => setToast(null), 2500);
+  };
+
+  const updateApplicant = (id: string, patch: Partial<Applicant>) => {
+    setApplicants((prev) => prev.map((a) => (a.id === id ? { ...a, ...patch } : a)));
+  };
+
+  const handleShortlist = (id: string) => {
+    updateApplicant(id, { status: 'shortlisted' });
+    notify('Candidate shortlisted');
+  };
+
+  const handleHire = (id: string) => {
+    updateApplicant(id, { status: 'hired' });
+    notify('Candidate marked as Hired');
+  };
+
+  const handleScheduleInterview = (id: string, at: string, notes?: string) => {
+    updateApplicant(id, { status: 'interviewed', interviewAt: at });
+    notify('Interview scheduled');
+  };
 
   const DashboardTab = () => (
     <div className="space-y-6">
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-xl p-6 shadow-lg"
+          className="bg-white rounded-xl p-4 sm:p-6 shadow-lg"
         >
           <div className="flex items-center justify-between mb-4">
             <Users className="w-8 h-8 text-purple-600" />
@@ -84,7 +114,7 @@ const CompanyDashboard: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white rounded-xl p-6 shadow-lg"
+          className="bg-white rounded-xl p-4 sm:p-6 shadow-lg"
         >
           <div className="flex items-center justify-between mb-4">
             <FileText className="w-8 h-8 text-yellow-600" />
@@ -98,7 +128,7 @@ const CompanyDashboard: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white rounded-xl p-6 shadow-lg"
+          className="bg-white rounded-xl p-4 sm:p-6 shadow-lg"
         >
           <div className="flex items-center justify-between mb-4">
             <Briefcase className="w-8 h-8 text-blue-600" />
@@ -112,7 +142,7 @@ const CompanyDashboard: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-xl p-6 shadow-lg"
+          className="bg-white rounded-xl p-4 sm:p-6 shadow-lg"
         >
           <div className="flex items-center justify-between mb-4">
             <DollarSign className="w-8 h-8 text-green-600" />
@@ -124,12 +154,12 @@ const CompanyDashboard: React.FC = () => {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-xl shadow-lg p-6">
+      <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
         <h3 className="text-lg font-semibold mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
           <button
             onClick={() => setShowJobModal(true)}
-            className="flex items-center p-4 border-2 border-mint-200 rounded-lg hover:border-mint-400 hover:bg-mint-50 transition-colors"
+            className="flex items-center p-3 sm:p-4 border-2 border-mint-200 rounded-lg hover:border-mint-400 hover:bg-mint-50 transition-colors"
           >
             <Plus className="w-6 h-6 text-mint-600 mr-3" />
             <div className="text-left">
@@ -140,7 +170,7 @@ const CompanyDashboard: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('applicants')}
-            className="flex items-center p-4 border-2 border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors"
+            className="flex items-center p-3 sm:p-4 border-2 border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors"
           >
             <Users className="w-6 h-6 text-gray-600 mr-3" />
             <div className="text-left">
@@ -149,7 +179,7 @@ const CompanyDashboard: React.FC = () => {
             </div>
           </button>
 
-          <button className="flex items-center p-4 border-2 border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors">
+          <button className="flex items-center p-3 sm:p-4 border-2 border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors">
             <MessageSquare className="w-6 h-6 text-gray-600 mr-3" />
             <div className="text-left">
               <p className="font-medium">Messages</p>
@@ -181,16 +211,125 @@ const CompanyDashboard: React.FC = () => {
     </div>
   );
 
+  const MessageModal: React.FC = () => (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+      onClick={() => setMessageModal({ open: false })}
+    >
+      <motion.div
+        initial={{ scale: 0.9, y: 20 }}
+        animate={{ scale: 1, y: 0 }}
+        exit={{ scale: 0.9, y: 20 }}
+        className="bg-white rounded-2xl max-w-lg w-full"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="px-6 py-4 border-b flex items-center justify-between">
+          <h3 className="text-lg font-semibold">Message {messageModal.target?.name}</h3>
+          <button onClick={() => setMessageModal({ open: false })} className="p-2 hover:bg-gray-100 rounded-lg">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        <div className="p-6 space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">To</label>
+            <input type="email" value={messageModal.target?.email || ''} readOnly className="w-full px-4 py-3 border rounded-lg bg-gray-50" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+            <input type="text" placeholder="Regarding your application" className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Message</label>
+            <textarea rows={4} className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500" placeholder="Write your message..." />
+          </div>
+          <div className="flex gap-3 pt-2">
+            <button
+              onClick={() => { notify('Message sent'); setMessageModal({ open: false }); }}
+              className="px-6 py-3 bg-mint-600 text-white rounded-lg hover:bg-mint-700"
+            >
+              Send Message
+            </button>
+            <button onClick={() => setMessageModal({ open: false })} className="px-6 py-3 border rounded-lg hover:bg-gray-50">Cancel</button>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+
+  const ScheduleInterviewModal: React.FC = () => {
+    const [date, setDate] = useState('');
+    const [time, setTime] = useState('');
+    const [notes, setNotes] = useState('');
+    const target = interviewModal.target;
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+        onClick={() => setInterviewModal({ open: false })}
+      >
+        <motion.div
+          initial={{ scale: 0.9, y: 20 }}
+          animate={{ scale: 1, y: 0 }}
+          exit={{ scale: 0.9, y: 20 }}
+          className="bg-white rounded-2xl max-w-lg w-full"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="px-6 py-4 border-b flex items-center justify-between">
+            <h3 className="text-lg font-semibold">Schedule Interview{target ? ` with ${target.name}` : ''}</h3>
+            <button onClick={() => setInterviewModal({ open: false })} className="p-2 hover:bg-gray-100 rounded-lg">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="p-6 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Time</label>
+                <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500" />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Notes</label>
+              <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500" placeholder="Optional" />
+            </div>
+            <div className="flex gap-3 pt-2">
+              <button
+                onClick={() => {
+                  if (target && date && time) {
+                    handleScheduleInterview(target.id, `${date} ${time}`, notes);
+                    setInterviewModal({ open: false });
+                  }
+                }}
+                className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              >
+                Confirm
+              </button>
+              <button onClick={() => setInterviewModal({ open: false })} className="px-6 py-3 border rounded-lg hover:bg-gray-50">Cancel</button>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+    );
+  };
+
   const ApplicantsTab = () => (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <h2 className="text-2xl font-semibold">Applicant Review</h2>
-        <div className="flex gap-3">
-          <button className="flex items-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+        <div className="flex flex-wrap gap-2">
+          <button className="flex items-center px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
             <Filter className="w-4 h-4 mr-2" />
             Filter
           </button>
-          <button className="flex items-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+          <button className="flex items-center px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
             <Download className="w-4 h-4 mr-2" />
             Export
           </button>
@@ -199,8 +338,8 @@ const CompanyDashboard: React.FC = () => {
 
       <div className="grid gap-6">
         {applicants.map((applicant) => (
-          <div key={applicant.id} className="bg-white rounded-xl shadow-lg p-6">
-            <div className="flex justify-between items-start mb-4">
+          <div key={applicant.id} className="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+            <div className="flex flex-col sm:flex-row justify-between items-start gap-3 mb-4">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-mint-500 to-mint-600 rounded-full flex items-center justify-center text-white font-bold">
                   {applicant.name.charAt(0)}
@@ -242,10 +381,10 @@ const CompanyDashboard: React.FC = () => {
 
             <div className="mb-4">
               <h4 className="font-medium mb-2">Cover Note</h4>
-              <p className="text-gray-700 text-sm">{applicant.coverNote}</p>
+              <p className="text-gray-700 text-sm line-clamp-3">{applicant.coverNote}</p>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3">
               <button
                 onClick={() => {
                   const candidate = {
@@ -287,18 +426,27 @@ const CompanyDashboard: React.FC = () => {
                   };
                   setSelectedCandidate(candidate);
                 }}
-                className="border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50"
+                className="w-full sm:w-auto border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50"
               >
                 <Eye className="w-4 h-4 inline mr-2" />
                 View Profile
               </button>
-              <button className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+              <button
+                onClick={() => handleShortlist(applicant.id)}
+                className="w-full sm:w-auto bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
+              >
                 Shortlist
               </button>
-              <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+              <button
+                onClick={() => setInterviewModal({ open: true, target: applicant })}
+                className="w-full sm:w-auto bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+              >
                 Schedule Interview
               </button>
-              <button className="border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">
+              <button
+                onClick={() => setMessageModal({ open: true, target: { id: applicant.id, name: applicant.name, email: applicant.email } })}
+                className="w-full sm:w-auto border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50"
+              >
                 Message
               </button>
             </div>
@@ -343,7 +491,7 @@ const CompanyDashboard: React.FC = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">Job Type</label>
               <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500">
@@ -414,7 +562,7 @@ const CompanyDashboard: React.FC = () => {
       {/* Header */}
       <div className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <h1 className="text-3xl font-bold text-gray-900">Company Dashboard</h1>
               <p className="text-gray-600 mt-1">Manage your job posts and talent pipeline</p>
@@ -431,26 +579,28 @@ const CompanyDashboard: React.FC = () => {
 
       {/* Navigation Tabs */}
       <div className="container mx-auto px-4 py-6">
-        <div className="flex gap-6 border-b mb-6">
-          {[
+        <div className="overflow-x-auto -mx-4 px-4">
+          <div className="flex gap-6 border-b mb-6 min-w-max">
+            {[
             { id: 'dashboard', label: 'Dashboard' },
             { id: 'applicants', label: 'Applicants' },
             { id: 'jobs', label: 'My Posts' },
             { id: 'wallet', label: 'Wallet' },
             { id: 'settings', label: 'Settings' }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`pb-3 px-1 border-b-2 transition-colors ${
-                activeTab === tab.id
-                  ? 'border-mint-600 text-mint-600 font-semibold'
-                  : 'border-transparent text-gray-600 hover:text-gray-800'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`pb-3 px-1 border-b-2 transition-colors ${
+                  activeTab === tab.id
+                    ? 'border-mint-600 text-mint-600 font-semibold'
+                    : 'border-transparent text-gray-600 hover:text-gray-800'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Tab Content */}
@@ -490,14 +640,38 @@ const CompanyDashboard: React.FC = () => {
       {/* Modals */}
       <AnimatePresence>
         {showJobModal && <JobPostModal />}
+        {messageModal.open && <MessageModal />}
+        {interviewModal.open && <ScheduleInterviewModal />}
         {selectedCandidate && (
           <CandidateProfileView
             candidate={selectedCandidate}
             onClose={() => setSelectedCandidate(null)}
-            onContact={() => setSelectedCandidate(null)}
-            onShortlist={() => setSelectedCandidate(null)}
-            onHire={() => setSelectedCandidate(null)}
+            onContact={() => {
+              setMessageModal({ open: true, target: { id: selectedCandidate.id, name: selectedCandidate.name, email: selectedCandidate.email } });
+            }}
+            onShortlist={() => {
+              handleShortlist(selectedCandidate.id);
+              setSelectedCandidate(null);
+            }}
+            onHire={() => {
+              handleHire(selectedCandidate.id);
+              setSelectedCandidate(null);
+            }}
           />
+        )}
+      </AnimatePresence>
+
+      {/* Toast */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className={`fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-lg shadow-lg ${toast.type === 'success' ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}`}
+          >
+            {toast.message}
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import Header from './components/Layout/Header';
+import ScrollToTop from './components/ScrollToTop';
 import Footer from './components/Layout/Footer';
 import Landing from './pages/Landing';
 import Login from './pages/Auth/Login';
@@ -26,10 +27,12 @@ import TaskMarketplace from './pages/Earning/TaskMarketplaceFixed';
 import WalletDashboard from './pages/Wallet/WalletDashboard';
 import CompanyDashboard from './pages/Company/CompanyDashboard';
 import CompanyLanding from './pages/Company/CompanyLanding';
+import CompanyHomeLanding from './pages/Company/CompanyHomeLanding';
 import CompanyDetail from './pages/Company/CompanyDetail';
 import CompanyApply from './pages/Company/CompanyApply';
 import PostTask from './pages/Company/PostTask';
 import TaskMessages from './pages/Company/TaskMessages';
+import CompanyRoute from './components/CompanyRoute';
 import CertificateSystem from './pages/Certificates/CertificateSystem';
 import CommunityHub from './pages/Community/CommunityHub';
 import ForumDiscussion from './pages/Community/ForumDiscussion';
@@ -48,6 +51,7 @@ function App() {
       <Router>
         <div className="min-h-screen flex flex-col">
           <Header />
+          <ScrollToTop />
           <main className="flex-1 pt-16">
             <Routes>
               <Route path="/" element={<Landing />} />
@@ -149,6 +153,16 @@ function App() {
               />
             
               {/* Company Routes - Protected */}
+              <Route 
+                path="/company/home" 
+                element={
+                  <PrivateRoute>
+                    <CompanyRoute>
+                      <CompanyHomeLanding />
+                    </CompanyRoute>
+                  </PrivateRoute>
+                } 
+              />
               <Route 
                 path="/companies" 
                 element={

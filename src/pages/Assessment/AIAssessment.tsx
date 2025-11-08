@@ -413,7 +413,7 @@ const AIAssessment: React.FC = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => handleAnswer(option)}
-                className={`w-full p-4 text-left border-2 rounded-xl transition-all duration-200 ${
+                className={`w-full p-3 sm:p-4 text-left border-2 rounded-xl transition-all duration-200 ${
                   answers[currentQuestion] === option
                     ? 'border-mint-500 bg-mint-50 text-mint-700'
                     : 'border-gray-200 hover:border-mint-300 hover:bg-mint-25'
@@ -438,7 +438,7 @@ const AIAssessment: React.FC = () => {
 
       case 'slider':
         return (
-          <div className="bg-white p-6 rounded-xl border-2 border-gray-200">
+          <div className="bg-white p-4 sm:p-6 rounded-xl border-2 border-gray-200">
             <div className="flex justify-between text-sm text-gray-500 mb-4">
               <span>PKR {question.min}k</span>
               <span>PKR {question.max}k</span>
@@ -465,7 +465,7 @@ const AIAssessment: React.FC = () => {
 
       case 'text':
         return (
-          <div className="bg-white p-6 rounded-xl border-2 border-gray-200">
+          <div className="bg-white p-4 sm:p-6 rounded-xl border-2 border-gray-200">
             <textarea
               value={answers[currentQuestion] || inputValue}
               onChange={(e) => {
@@ -473,7 +473,7 @@ const AIAssessment: React.FC = () => {
                 handleAnswer(e.target.value);
               }}
               placeholder={question.placeholder}
-              className="w-full h-32 p-4 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-mint-500"
+              className="w-full h-32 p-3 sm:p-4 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-mint-500"
             />
           </div>
         );
@@ -700,7 +700,7 @@ const AIAssessment: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-br from-mint-50 via-blue-50 to-purple-50">
       {/* Header */}
       <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10">
-        <div className="container mx-auto px-6 py-4">
+        <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <button
@@ -741,7 +741,7 @@ const AIAssessment: React.FC = () => {
       </div>
 
       {/* Main Content */}
-      <div className="container mx-auto px-6 py-8">
+      <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="max-w-3xl mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
@@ -750,19 +750,19 @@ const AIAssessment: React.FC = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
               transition={{ duration: 0.3 }}
-              className="bg-white rounded-2xl shadow-lg p-8"
+              className="bg-white rounded-2xl shadow-lg p-4 sm:p-6 md:p-8"
             >
               {/* Question Header */}
               <div className="mb-8">
                 <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-mint-100 text-mint-600 rounded-full flex items-center justify-center font-bold text-lg">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-mint-100 text-mint-600 rounded-full flex items-center justify-center font-bold text-lg">
                     {currentQuestion + 1}
                   </div>
                   <div className="ml-4">
                     <h3 className="text-sm font-semibold text-mint-600 uppercase tracking-wide">
                       {questions[currentQuestion].title}
                     </h3>
-                    <h2 className="text-2xl font-bold text-gray-900 mt-1">
+                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mt-1">
                       {questions[currentQuestion].question}
                     </h2>
                   </div>

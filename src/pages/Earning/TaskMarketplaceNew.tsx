@@ -597,16 +597,16 @@ const TaskMarketplaceNew: React.FC = () => {
           <div className="space-y-8">
             {/* Header */}
             <div className="text-center">
-              <h1 className="text-4xl font-bold text-gray-900 mb-3">Task Marketplace</h1>
-              <p className="text-lg text-gray-600">
+              <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-3">Task Marketplace</h1>
+              <p className="text-base sm:text-lg text-gray-600">
                 {passedSkills.length === 0 
                   ? 'Pass an evaluation to unlock tasks and start earning'
                   : 'Select a skill to view available tasks'}
               </p>
             </div>
 
-            {/* Skills Grid - 12 skills in 3 columns */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {/* Skills Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
               {skills.map((skill) => {
                 const Icon = skill.icon;
                 const isUnlocked = passedSkills.includes(skill.name);
@@ -655,26 +655,26 @@ const TaskMarketplaceNew: React.FC = () => {
                           navigate(getEvaluationUrl(skill.name));
                         }
                       }}
-                      className={`w-full h-full p-6 text-left transition-all ${
+                      className={`w-full h-full p-4 sm:p-6 text-left transition-all ${
                         isUnlocked
                           ? 'bg-white hover:bg-gray-50'
                           : 'bg-gray-100 cursor-pointer hover:bg-gray-200'
                       }`}
                     >
                       {/* Icon Container */}
-                      <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-4 ${
+                      <div className={`w-12 h-12 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mb-3 sm:mb-4 ${
                         isUnlocked 
                           ? 'bg-gradient-to-br from-mint-100 to-mint-200' 
                           : 'bg-gray-200'
                       }`}>
                         <Icon 
-                          className="w-8 h-8" 
+                          className="w-6 h-6 sm:w-8 sm:h-8" 
                           style={{ color: isUnlocked ? skill.color : '#9CA3AF' }}
                         />
                       </div>
 
                       {/* Skill Name */}
-                      <h3 className={`text-xl font-bold mb-2 ${
+                      <h3 className={`text-base sm:text-xl font-bold mb-1.5 sm:mb-2 ${
                         isUnlocked ? 'text-gray-900' : 'text-gray-500'
                       }`}>
                         {skill.name}
@@ -703,7 +703,7 @@ const TaskMarketplaceNew: React.FC = () => {
 
                           {/* Action Button */}
                           <div className="pt-2">
-                            <div className="bg-gradient-to-r from-mint-500 to-mint-600 text-white px-4 py-2 rounded-lg text-sm font-semibold text-center flex items-center justify-center gap-2">
+                            <div className="bg-gradient-to-r from-mint-500 to-mint-600 text-white px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center flex items-center justify-center gap-2">
                               <Play className="w-4 h-4" />
                               Continue Tasks
                             </div>
@@ -715,7 +715,7 @@ const TaskMarketplaceNew: React.FC = () => {
                             Pass evaluation to unlock
                           </p>
                           <div className="pt-2">
-                            <div className="bg-gray-300 text-gray-600 px-4 py-2 rounded-lg text-sm font-semibold text-center flex items-center justify-center gap-2">
+                            <div className="bg-gray-300 text-gray-600 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center flex items-center justify-center gap-2">
                               <Award className="w-4 h-4" />
                               Take Evaluation
                             </div>
@@ -761,9 +761,9 @@ const TaskMarketplaceNew: React.FC = () => {
           {/* Back Button - Full Width */}
         
 
-          <div className="grid grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Left Sidebar: Task Timeline Only */}
-          <div className="col-span-3 space-y-6">
+          <div className="md:col-span-3 space-y-6">
             {/* Task Timeline */}
             <div className="bg-gradient-to-br from-white to-gray-50 rounded-xl shadow-lg border border-gray-100 p-5">
               <div className="mb-4">
@@ -830,7 +830,7 @@ const TaskMarketplaceNew: React.FC = () => {
           </div>
 
           {/* Main Content: Task Details */}
-          <div className="col-span-9">
+          <div className="md:col-span-9 mt-6 md:mt-0">
             {passedSkills.length === 0 ? (
               <div className="bg-white rounded-xl shadow-sm p-12 text-center">
                 <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />

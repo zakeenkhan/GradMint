@@ -154,8 +154,8 @@ const ForumDiscussion: React.FC = () => {
           </div>
 
           {/* Title & Content */}
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">{post.title}</h1>
-          <p className="text-gray-700 mb-4 leading-relaxed">{post.content}</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 break-words">{post.title}</h1>
+          <p className="text-gray-700 mb-4 leading-relaxed break-words whitespace-normal">{post.content}</p>
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-4">
@@ -167,8 +167,8 @@ const ForumDiscussion: React.FC = () => {
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-between pt-4 border-t">
-            <div className="flex items-center gap-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-4 border-t">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               <button
                 onClick={handleLikePost}
                 className={`flex items-center gap-2 ${likedPost ? 'text-mint-600' : 'text-gray-600'} hover:text-mint-600`}
@@ -242,7 +242,7 @@ const ForumDiscussion: React.FC = () => {
                         <User className="w-5 h-5 text-gray-600" />
                       </div>
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <h5 className="font-medium">{comment.author.name}</h5>
                           {comment.author.verified && (
                             <CheckCircle className="w-4 h-4 text-blue-500" />
@@ -271,9 +271,9 @@ const ForumDiscussion: React.FC = () => {
                     </button>
                   </div>
 
-                  <p className="text-gray-700 mb-3 ml-13">{comment.content}</p>
+                  <p className="text-gray-700 mb-3 ml-12 break-words whitespace-normal">{comment.content}</p>
 
-                  <div className="flex items-center gap-4 ml-13">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4 ml-12">
                     <button
                       onClick={() => handleLikeComment(comment.id)}
                       className={`flex items-center gap-1 text-sm ${

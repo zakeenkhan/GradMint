@@ -2,13 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Brain, 
-  Award, 
   DollarSign, 
   Users, 
-  Shield, 
-  TrendingUp,
-  Clock,
-  MapPin,
   Zap
 } from 'lucide-react';
 
@@ -18,11 +13,7 @@ const features = [
     title: 'AI-Powered Career Guidance',
     description: 'Our intelligent chatbot analyzes your skills and interests to recommend the perfect career path.',
   },
-  {
-    icon: Award,
-    title: 'Verified Certificates',
-    description: 'Earn blockchain-verified certificates that companies trust and value.',
-  },
+ 
   {
     icon: DollarSign,
     title: 'Earn While You Learn',
@@ -33,26 +24,7 @@ const features = [
     title: 'Mentorship Support',
     description: 'Get guidance from industry experts and experienced professionals.',
   },
-  {
-    icon: Shield,
-    title: 'Secure Payments',
-    description: 'All payments are secured through escrow with guaranteed payouts.',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Progressive Learning',
-    description: 'Start from basics and progress to advanced projects at your own pace.',
-  },
-  {
-    icon: Clock,
-    title: 'Flexible Schedule',
-    description: 'Learn and work on projects according to your own timeline.',
-  },
-  {
-    icon: MapPin,
-    title: 'Islamabad Focused',
-    description: 'Tailored specifically for Islamabad\'s IT job market and companies.',
-  },
+  
   {
     icon: Zap,
     title: 'Fast Track to Employment',
@@ -79,7 +51,7 @@ const Features: React.FC = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6 xl:gap-8">
           {features.map((feature, index) => (
             <motion.div
               key={index}
@@ -90,7 +62,7 @@ const Features: React.FC = () => {
               whileHover={{ y: -5 }}
               className="group"
             >
-              <div className="bg-gray-50 rounded-lg sm:rounded-xl p-4 sm:p-6 hover:bg-white hover:shadow-lg transition-all duration-300 h-full">
+              <div className="bg-gray-50 rounded-lg sm:rounded-xl p-3 sm:p-5 md:p-6 hover:bg-white hover:shadow-lg transition-all duration-300 h-full">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-mint-100 rounded-lg flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-mint-500 transition-colors duration-300">
                   <feature.icon className="h-5 w-5 sm:h-6 sm:w-6 text-mint-600 group-hover:text-white transition-colors duration-300" />
                 </div>

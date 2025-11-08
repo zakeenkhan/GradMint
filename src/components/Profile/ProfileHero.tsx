@@ -39,11 +39,11 @@ const ProfileHero: React.FC<ProfileHeroProps> = ({
       <div className="h-32 bg-gradient-to-r from-mint-500 to-mint-600" />
       
       {/* Profile Content */}
-      <div className="px-8 pb-8">
+      <div className="px-4 sm:px-8 pb-6 sm:pb-8">
         <div className="flex flex-col md:flex-row items-start md:items-end -mt-16 mb-6">
           {/* Avatar */}
           <div className="relative group">
-            <div className="w-32 h-32 rounded-full border-4 border-white bg-gray-200 overflow-hidden">
+            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white bg-gray-200 overflow-hidden">
               {avatar ? (
                 <img src={avatar} alt={name} className="w-full h-full object-cover" />
               ) : (
@@ -64,17 +64,17 @@ const ProfileHero: React.FC<ProfileHeroProps> = ({
 
           {/* Name and Actions */}
           <div className="flex-1 md:ml-6 mt-4 md:mt-0">
-            <div className="flex items-start justify-between">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
-                <h1 className="text-3xl font-bold text-gray-900">{name}</h1>
-                <div className="flex items-center gap-4 mt-2 text-gray-600">
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 break-words">{name}</h1>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2 text-gray-600">
                   <div className="flex items-center gap-1">
                     <MapPin className="w-4 h-4" />
-                    <span>{location}</span>
+                    <span className="break-words whitespace-normal">{location}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <Mail className="w-4 h-4" />
-                    <span className="text-sm">{email}</span>
+                    <span className="text-sm break-all whitespace-normal">{email}</span>
                     {onEdit && (
                       <button
                         onClick={onEdit}
@@ -87,7 +87,7 @@ const ProfileHero: React.FC<ProfileHeroProps> = ({
                   </div>
                   <div className="flex items-center gap-1">
                     <Phone className="w-4 h-4" />
-                    <span className="text-sm">{phone}</span>
+                    <span className="text-sm break-all whitespace-normal">{phone}</span>
                     {onEdit && (
                       <button
                         onClick={onEdit}
@@ -103,7 +103,7 @@ const ProfileHero: React.FC<ProfileHeroProps> = ({
               {onEdit && (
                 <button
                   onClick={onEdit}
-                  className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors self-stretch sm:self-auto"
                 >
                   <Edit3 className="w-4 h-4" />
                   <span>Edit Profile</span>
@@ -114,7 +114,7 @@ const ProfileHero: React.FC<ProfileHeroProps> = ({
         </div>
 
         {/* Bio */}
-        <p className="text-gray-700 mb-6">{bio}</p>
+        <p className="text-gray-700 mb-6 break-words whitespace-normal">{bio}</p>
 
         {/* Skills */}
         <div className="mb-6">

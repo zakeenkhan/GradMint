@@ -22,7 +22,7 @@ const PrivacyControls: React.FC<PrivacyControlsProps> = ({
   const isGMCertified = completedTasks >= 20 && completedProjects >= 5;
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-6">
+    <div className="bg-white rounded-2xl shadow-lg p-4 sm:p-6">
       <div className="flex items-center gap-2 mb-6">
         <Shield className="w-6 h-6 text-mint-600" />
         <h2 className="text-2xl font-bold text-gray-900">Privacy & Visibility</h2>
@@ -56,9 +56,9 @@ const PrivacyControls: React.FC<PrivacyControlsProps> = ({
       )}
 
       {/* Profile Visibility Toggle */}
-      <div className="border rounded-xl p-5 mb-4">
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
+      <div className="border rounded-xl p-4 sm:p-5 mb-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-2">
               {isProfilePublic ? (
                 <Unlock className="w-5 h-5 text-green-600" />
@@ -69,15 +69,15 @@ const PrivacyControls: React.FC<PrivacyControlsProps> = ({
                 {isProfilePublic ? 'Public Profile' : 'Private Profile'}
               </h3>
             </div>
-            <p className="text-sm text-gray-600 mb-3">
+            <p className="text-sm text-gray-600 mb-3 break-words whitespace-normal">
               {isProfilePublic
                 ? 'Your profile is visible to companies and recruiters. They can see your certificates, tasks, and portfolio.'
                 : 'Your profile is private. Only you can see your portfolio. Make it public to be discovered by companies.'}
             </p>
             {!isGMCertified && !isProfilePublic && (
-              <div className="flex items-start gap-2 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-800">
+              <div className="flex items-start gap-2 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-800 leading-snug w-full">
                 <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <p>
+                <p className="break-words whitespace-normal">
                   Complete {20 - completedTasks} more tasks and {5 - completedProjects} more projects to earn the "GM Certified Professional" badge and unlock full visibility.
                 </p>
               </div>
@@ -85,7 +85,7 @@ const PrivacyControls: React.FC<PrivacyControlsProps> = ({
           </div>
           <button
             onClick={onToggleProfileVisibility}
-            className={`ml-4 relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
+            className={`sm:ml-4 self-start sm:self-auto relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
               isProfilePublic ? 'bg-green-600' : 'bg-gray-300'
             }`}
           >
@@ -99,9 +99,9 @@ const PrivacyControls: React.FC<PrivacyControlsProps> = ({
       </div>
 
       {/* Company Preview Toggle */}
-      <div className="border rounded-xl p-5">
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
+      <div className="border rounded-xl p-4 sm:p-5">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-2">
               {showCompanyPreview ? (
                 <Eye className="w-5 h-5 text-mint-600" />
@@ -110,7 +110,7 @@ const PrivacyControls: React.FC<PrivacyControlsProps> = ({
               )}
               <h3 className="font-semibold text-gray-900">Company-Facing Preview</h3>
             </div>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 break-words whitespace-normal">
               {showCompanyPreview
                 ? 'Viewing your profile as companies see it. This is what employers will see when they visit your portfolio.'
                 : 'Toggle to see what companies will see when they view your profile.'}
@@ -118,7 +118,7 @@ const PrivacyControls: React.FC<PrivacyControlsProps> = ({
           </div>
           <button
             onClick={onToggleCompanyPreview}
-            className={`ml-4 relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
+            className={`sm:ml-4 self-start sm:self-auto relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
               showCompanyPreview ? 'bg-mint-600' : 'bg-gray-300'
             }`}
           >

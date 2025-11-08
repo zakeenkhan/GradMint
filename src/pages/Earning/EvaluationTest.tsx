@@ -3675,7 +3675,7 @@ const EvaluationTest: React.FC = () => {
             <div className="w-16 h-16 bg-mint-100 rounded-full flex items-center justify-center mx-auto mb-6">
               <Target className="w-8 h-8 text-mint-600" />
             </div>
-            <h1 className="text-4xl font-poppins font-bold text-navy-900 mb-4">
+            <h1 className="text-3xl sm:text-4xl font-poppins font-bold text-navy-900 mb-4">
               Choose Your Skill Assessment
             </h1>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -3684,7 +3684,7 @@ const EvaluationTest: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-8">
             {availableSkills.map((skill, index) => (
               <motion.div
                 key={skill.id}
@@ -3693,26 +3693,26 @@ const EvaluationTest: React.FC = () => {
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
                 onClick={() => handleSkillSelect(skill.id)}
-                className={`bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 cursor-pointer border-2 ${
+                className={`bg-white rounded-xl p-3 sm:p-5 shadow-sm hover:shadow-lg transition-all duration-200 cursor-pointer border-2 overflow-hidden min-w-0 flex flex-col h-full ${
                   selectedSkill === skill.id 
                     ? 'border-mint-500 ring-2 ring-mint-200' 
                     : 'border-gray-200 hover:border-mint-300'
                 }`}
               >
-                <div className={`w-12 h-12 ${skill.color} rounded-lg flex items-center justify-center mb-4`}>
-                  <skill.icon className="w-6 h-6 text-white" />
+                <div className={`w-8 h-8 sm:w-12 sm:h-12 ${skill.color} rounded-lg flex items-center justify-center mb-2 sm:mb-3`}>
+                  <skill.icon className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
                 </div>
-                <h3 className="text-lg font-semibold text-navy-900 mb-2">
+                <h3 className="text-sm sm:text-base font-semibold text-navy-900 mb-1 sm:mb-1.5 line-clamp-2">
                   {skill.name}
                 </h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-gray-600 leading-snug line-clamp-2 break-words hyphens-auto">
                   {skill.description}
                 </p>
                 {selectedSkill === skill.id && (
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="mt-4 flex items-center text-mint-600 text-sm font-medium"
+                    className="mt-2 sm:mt-3 flex items-center text-mint-600 text-xs sm:text-sm font-medium"
                   >
                     <div className="w-2 h-2 bg-mint-600 rounded-full mr-2" />
                     Selected
@@ -3727,30 +3727,30 @@ const EvaluationTest: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="bg-white rounded-xl shadow-sm p-8 mb-8"
+            className="bg-white rounded-xl shadow-sm p-4 sm:p-8 mb-8"
           >
             <h2 className="text-2xl font-semibold text-navy-900 mb-6">Assessment Structure</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-3 sm:gap-6">
               <div className="text-center">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2 sm:mb-3">
                   <span className="text-blue-600 font-bold">10</span>
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Multiple Choice Questions</h3>
-                <p className="text-sm text-gray-600">1 minute each - Auto-advance</p>
+                <h3 className="font-semibold text-gray-900 mb-1 sm:mb-2 text-sm sm:text-base">Multiple Choice Questions</h3>
+                <p className="text-xs sm:text-sm text-gray-600">1 minute each - Auto-advance</p>
               </div>
               <div className="text-center">
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-2 sm:mb-3">
                   <span className="text-green-600 font-bold">10</span>
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Theory Questions</h3>
-                <p className="text-sm text-gray-600">5 minutes each - Written concepts</p>
+                <h3 className="font-semibold text-gray-900 mb-1 sm:mb-2 text-sm sm:text-base">Theory Questions</h3>
+                <p className="text-xs sm:text-sm text-gray-600">5 minutes each - Written concepts</p>
               </div>
               <div className="text-center">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-2 sm:mb-3">
                   <span className="text-purple-600 font-bold">5</span>
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Practical Challenges</h3>
-                <p className="text-sm text-gray-600">15 minutes each - Code implementation</p>
+                <h3 className="font-semibold text-gray-900 mb-1 sm:mb-2 text-sm sm:text-base">Practical Challenges</h3>
+                <p className="text-xs sm:text-sm text-gray-600">15 minutes each - Code implementation</p>
               </div>
             </div>
           </motion.div>
@@ -3828,21 +3828,21 @@ const EvaluationTest: React.FC = () => {
           </div>
 
           {/* Test Details */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div className="text-center p-4 bg-gray-50 rounded-lg">
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+            <div className="text-center p-3 sm:p-4 bg-gray-50 rounded-lg">
               <Clock className="w-6 h-6 text-mint-600 mx-auto mb-2" />
-              <div className="text-sm text-gray-600">Duration</div>
-              <div className="font-semibold">120 minutes</div>
+              <div className="text-xs sm:text-sm text-gray-600">Duration</div>
+              <div className="font-semibold text-sm sm:text-base">120 minutes</div>
             </div>
-            <div className="text-center p-4 bg-gray-50 rounded-lg">
+            <div className="text-center p-3 sm:p-4 bg-gray-50 rounded-lg">
               <FileText className="w-6 h-6 text-mint-600 mx-auto mb-2" />
-              <div className="text-sm text-gray-600">Format</div>
-              <div className="font-semibold">70% Theory + 30% Practical</div>
+              <div className="text-xs sm:text-sm text-gray-600">Format</div>
+              <div className="font-semibold text-sm sm:text-base">70% Theory + 30% Practical</div>
             </div>
-            <div className="text-center p-4 bg-gray-50 rounded-lg">
+            <div className="text-center p-3 sm:p-4 bg-gray-50 rounded-lg">
               <Award className="w-6 h-6 text-mint-600 mx-auto mb-2" />
-              <div className="text-sm text-gray-600">Pass Score</div>
-              <div className="font-semibold">80% minimum</div>
+              <div className="text-xs sm:text-sm text-gray-600">Pass Score</div>
+              <div className="font-semibold text-sm sm:text-base">80% minimum</div>
             </div>
           </div>
 
@@ -3949,8 +3949,8 @@ const EvaluationTest: React.FC = () => {
           </div>
 
           {/* Score Breakdown */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-            <div className={`rounded-lg p-6 text-center ${score.mcq === 100 ? 'bg-green-50 border-2 border-green-300' : 'bg-gray-50'}`}>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-8">
+            <div className={`rounded-lg p-4 sm:p-6 text-center ${score.mcq === 100 ? 'bg-green-50 border-2 border-green-300' : 'bg-gray-50'}`}>
               <div className="text-sm text-gray-600 mb-2">MCQ Score</div>
               <div className={`text-3xl font-bold ${score.mcq >= 80 ? 'text-green-600' : score.mcq >= 70 ? 'text-orange-600' : 'text-red-600'}`}>
                 {score.mcq}%
@@ -3959,7 +3959,7 @@ const EvaluationTest: React.FC = () => {
                 {score.mcq === 100 ? '🎉 Perfect!' : score.mcq >= 80 ? 'Excellent' : score.mcq >= 70 ? 'Good' : 'Needs Improvement'}
               </div>
             </div>
-            <div className={`rounded-lg p-6 text-center ${score.theory === 100 ? 'bg-green-50 border-2 border-green-300' : 'bg-gray-50'}`}>
+            <div className={`rounded-lg p-4 sm:p-6 text-center ${score.theory === 100 ? 'bg-green-50 border-2 border-green-300' : 'bg-gray-50'}`}>
               <div className="text-sm text-gray-600 mb-2">Theory Score</div>
               <div className={`text-3xl font-bold ${score.theory >= 80 ? 'text-green-600' : score.theory >= 70 ? 'text-orange-600' : 'text-red-600'}`}>
                 {score.theory}%
@@ -3968,7 +3968,7 @@ const EvaluationTest: React.FC = () => {
                 {score.theory === 100 ? '🎉 Perfect!' : score.theory >= 80 ? 'Excellent' : score.theory >= 70 ? 'Good' : 'Needs Improvement'}
               </div>
             </div>
-            <div className={`rounded-lg p-6 text-center ${score.practical === 100 ? 'bg-green-50 border-2 border-green-300' : 'bg-gray-50'}`}>
+            <div className={`rounded-lg p-4 sm:p-6 text-center ${score.practical === 100 ? 'bg-green-50 border-2 border-green-300' : 'bg-gray-50'}`}>
               <div className="text-sm text-gray-600 mb-2">Practical Score</div>
               <div className={`text-3xl font-bold ${score.practical >= 80 ? 'text-green-600' : score.practical >= 70 ? 'text-orange-600' : 'text-red-600'}`}>
                 {score.practical}%
@@ -3977,7 +3977,7 @@ const EvaluationTest: React.FC = () => {
                 {score.practical === 100 ? '🎉 Perfect!' : score.practical >= 80 ? 'Excellent' : score.practical >= 70 ? 'Good' : 'Needs Improvement'}
               </div>
             </div>
-            <div className="bg-mint-50 rounded-lg p-6 text-center border-2 border-mint-200">
+            <div className="bg-mint-50 rounded-lg p-4 sm:p-6 text-center border-2 border-mint-200">
               <div className="text-sm text-gray-600 mb-2">Overall Score</div>
               <div className={`text-3xl font-bold ${testPassed ? 'text-green-600' : 'text-red-600'}`}>
                 {score.total}%
@@ -4326,8 +4326,8 @@ const EvaluationTest: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4">
-        <div className="flex items-center justify-between">
+      <div className="bg-white border-b border-gray-200 px-4 sm:px-6 py-3 sm:py-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0">
           <div className="flex items-center space-x-4">
             <div className="bg-mint-100 text-mint-800 px-3 py-1 rounded-full text-sm font-medium">
               {availableSkills.find(s => s.id === selectedSkill)?.name || 'Skill Assessment'}
@@ -4344,16 +4344,16 @@ const EvaluationTest: React.FC = () => {
             </div>
           </div>
           
-          <div className="flex items-center space-x-6">
+          <div className="flex items-center gap-4 sm:gap-6 mt-2 sm:mt-0">
             <div className="text-center">
-              <div className="text-sm text-gray-600">Question Time</div>
-              <div className={`font-mono font-bold ${questionTimeLeft < 30 ? 'text-red-600' : questionTimeLeft < 60 ? 'text-orange-600' : 'text-gray-900'}`}>
+              <div className="text-xs sm:text-sm text-gray-600">Question Time</div>
+              <div className={`font-mono font-bold text-sm sm:text-base ${questionTimeLeft < 30 ? 'text-red-600' : questionTimeLeft < 60 ? 'text-orange-600' : 'text-gray-900'}`}>
                 {formatTime(questionTimeLeft)}
               </div>
             </div>
             <div className="text-center">
-              <div className="text-sm text-gray-600">Total</div>
-              <div className={`font-mono font-bold ${timeLeft < 1800 ? 'text-red-600' : 'text-gray-900'}`}>
+              <div className="text-xs sm:text-sm text-gray-600">Total</div>
+              <div className={`font-mono font-bold text-sm sm:text-base ${timeLeft < 1800 ? 'text-red-600' : 'text-gray-900'}`}>
                 {formatTime(timeLeft)}
               </div>
             </div>
@@ -4371,11 +4371,11 @@ const EvaluationTest: React.FC = () => {
             className="bg-white rounded-xl shadow-sm p-8"
           >
             <div className="mb-6">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 mb-4">
+                <h2 className="text-lg sm:text-xl font-semibold text-gray-900">
                   {getSectionName()} - Question {currentQuestion + 1}
                 </h2>
-                <div className="flex items-center space-x-3">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   {selectedSkill === 'qa' && (
                     <div className="flex items-center space-x-2">
                       <button
@@ -4392,7 +4392,7 @@ const EvaluationTest: React.FC = () => {
                       )}
                     </div>
                   )}
-                  <div className="text-sm text-gray-500">
+                  <div className="text-xs sm:text-sm text-gray-500">
                     {currentQuestion + 1} of {filteredQuestions.length}
                   </div>
                 </div>
@@ -4449,15 +4449,26 @@ const EvaluationTest: React.FC = () => {
                 </div>
                 
                 {question.testCases && (
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-gray-50 rounded-lg p-4 overflow-hidden">
                     <h4 className="font-medium text-gray-900 mb-3">Test Cases</h4>
                     <div className="space-y-2">
                       {question.testCases.map((testCase: { input: string; output: string }, index: number) => (
-                        <div key={index} className="flex items-center space-x-4 text-sm">
-                          <span className="text-gray-600">Input:</span>
-                          <code className="bg-white px-2 py-1 rounded">{testCase.input}</code>
-                          <span className="text-gray-600">Expected:</span>
-                          <code className="bg-white px-2 py-1 rounded">{testCase.output}</code>
+                        <div
+                          key={index}
+                          className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm w-full"
+                        >
+                          <div className="flex items-start gap-2 w-full sm:w-auto">
+                            <span className="text-gray-600 flex-shrink-0">Input:</span>
+                            <code className="bg-white px-2 py-1 rounded max-w-full break-words whitespace-normal">
+                              {testCase.input}
+                            </code>
+                          </div>
+                          <div className="flex items-start gap-2 w-full sm:w-auto">
+                            <span className="text-gray-600 flex-shrink-0">Expected:</span>
+                            <code className="bg-white px-2 py-1 rounded max-w-full break-words whitespace-normal">
+                              {testCase.output}
+                            </code>
+                          </div>
                         </div>
                       ))}
                     </div>

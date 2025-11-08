@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, GraduationCap, User, ChevronDown } from 'lucide-react';
+import { Menu, X, GraduationCap, User, ChevronDown, ArrowLeft } from 'lucide-react';
 import NavDropdown from './NavDropdown';
 import MobileNavDropdown from './MobileNavDropdown';
 import { useAuth } from '../../contexts/AuthContext';
@@ -12,7 +12,44 @@ const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isCompanyContext = (user?.role === 'company') || location.pathname.startsWith('/company');
   const [hasActiveTaskSession, setHasActiveTaskSession] = useState(false);
+  const canGoBack = (typeof window !== 'undefined') ? window.history.length > 1 : false;
+  const isHome = isCompanyContext ? location.pathname === '/company/home' : location.pathname === '/';
+
+  // Check if company is registered
+  const isCompanyRegistered = () => {
+    try {
+      const userKey = (user as any)?.id || (user as any)?.email || '';
+      const keys = userKey
+        ? [`gm_company_registration_${userKey}`, 'gm_company_registration']
+        : ['gm_company_registration'];
+      for (const key of keys) {
+        const stored = localStorage.getItem(key);
+        if (!stored) continue;
+        const item = JSON.parse(stored);
+        if (item && item.expiry && new Date().getTime() <= item.expiry) return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  };
+
+  const handleCompanyNavClick = (e: React.MouseEvent, path: string) => {
+    if (user?.role === 'company' && !isCompanyRegistered()) {
+      e.preventDefault();
+      navigate('/company/home');
+      // Small delay to ensure navigation completes before scrolling
+      setTimeout(() => {
+        const registerSection = document.querySelector('[data-register-section]');
+        registerSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    } else {
+      navigate(path);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,10 +95,22 @@ const Header: React.FC = () => {
   // Close mobile menu on scroll (mobile/tablet UX)
   useEffect(() => {
     const onScroll = () => {
-      if (isMenuOpen) setIsMenuOpen(false);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, [isMenuOpen]);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    const original = document.body.style.overflow;
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = original || '';
+    }
+    return () => {
+      document.body.style.overflow = original || '';
+    };
   }, [isMenuOpen]);
 
   const handleLogout = () => {
@@ -89,14 +138,13 @@ const Header: React.FC = () => {
 
   // Public Company submenu (for student side)
   const companyPublicSubmenu = [
+    { title: 'Explore Companies', path: '/companies' },
     { title: 'Profile', path: '/portfolio' },
   ];
 
   // Private Company submenu (only for company-side users)
   const companyPrivateSubmenu = [
-    { title: 'Company Dashboard', path: '/company/dashboard' },
-    { title: 'Applicants', path: '/companies/applicants' },
-    { title: 'Job Post', path: '/company/post-task' },
+    { title: 'Company Home', path: '/company/home', onClick: handleCompanyNavClick },
   ];
 
   const communitySubmenu = [
@@ -108,22 +156,37 @@ const Header: React.FC = () => {
 
   return (
     <motion.header 
-      className="fixed top-0 w-full z-50"
+      className="fixed top-0 w-full z-[60]"
       animate={{ 
-        backgroundColor: isScrolled ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0)',
-        boxShadow: isScrolled ? '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)' : 'none'
+        backgroundColor: isMenuOpen
+          ? 'rgba(255, 255, 255, 1)'
+          : (isScrolled ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0)'),
+        boxShadow: (isMenuOpen || isScrolled)
+          ? '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)'
+          : 'none'
       }}
       transition={{ duration: 0.3 }}
     >
       <nav className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-1 sm:space-x-2">
-            <GraduationCap className="h-6 w-6 sm:h-8 sm:w-8 text-mint-500" />
-            <span className="font-poppins font-bold text-lg sm:text-xl bg-gradient-to-r from-mint-500 to-navy-500 bg-clip-text text-transparent">
-              GradMint
-            </span>
-          </Link>
+          {/* Back + Logo */}
+          <div className="flex items-center">
+            {canGoBack && !isHome && (
+              <button
+                aria-label="Go back"
+                onClick={() => navigate(-1)}
+                className="lg:hidden mr-2 p-2 rounded-lg hover:bg-gray-100"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+            )}
+            <Link to={isCompanyContext ? '/company/home' : '/'} className="flex items-center space-x-1 sm:space-x-2">
+              <GraduationCap className="h-6 w-6 sm:h-8 sm:w-8 text-mint-500" />
+              <span className="font-poppins font-bold text-lg sm:text-xl bg-gradient-to-r from-mint-500 to-navy-500 bg-clip-text text-transparent">
+                GradMint
+              </span>
+            </Link>
+          </div>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
@@ -142,7 +205,7 @@ const Header: React.FC = () => {
               transition={{ duration: 0.3 }}
             >
               {user?.role === 'company' ? (
-                <NavDropdown title="Company Panel" path="/company/dashboard" submenu={companyPrivateSubmenu} />
+                <NavDropdown title="Company Panel" path="/company/home" submenu={companyPrivateSubmenu} onTopClick={handleCompanyNavClick} />
               ) : (
                 <>
                   <NavDropdown title="Learning" path="/learning" submenu={learningSubmenu} />
@@ -193,34 +256,48 @@ const Header: React.FC = () => {
                           <p className="text-sm font-medium text-gray-900">{user?.name}</p>
                           <p className="text-xs text-gray-500">{user?.email}</p>
                         </div>
-                        <Link
-                          to="/dashboard"
-                          className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
-                          onClick={() => setIsProfileDropdownOpen(false)}
-                        >
-                          Dashboard
-                        </Link>
-                        <Link
-                          to="/profile"
-                          className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
-                          onClick={() => setIsProfileDropdownOpen(false)}
-                        >
-                          Profile
-                        </Link>
-                        <Link
-                          to="/certificates"
-                          className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
-                          onClick={() => setIsProfileDropdownOpen(false)}
-                        >
-                          Certificates
-                        </Link>
-                        <Link
-                          to="/wallet"
-                          className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
-                          onClick={() => setIsProfileDropdownOpen(false)}
-                        >
-                          Wallet
-                        </Link>
+                        {user?.role === 'company' ? (
+                          <>
+                            <Link
+                              to="/company/home"
+                              className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
+                              onClick={(e) => { handleCompanyNavClick(e, '/company/home'); setIsProfileDropdownOpen(false); }}
+                            >
+                              Company Home
+                            </Link>
+                          </>
+                        ) : (
+                          <>
+                            <Link
+                              to="/dashboard"
+                              className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
+                              onClick={() => setIsProfileDropdownOpen(false)}
+                            >
+                              Dashboard
+                            </Link>
+                            <Link
+                              to="/profile"
+                              className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
+                              onClick={() => setIsProfileDropdownOpen(false)}
+                            >
+                              Profile
+                            </Link>
+                            <Link
+                              to="/certificates"
+                              className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
+                              onClick={() => setIsProfileDropdownOpen(false)}
+                            >
+                              Certificates
+                            </Link>
+                            <Link
+                              to="/wallet"
+                              className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
+                              onClick={() => setIsProfileDropdownOpen(false)}
+                            >
+                              Wallet
+                            </Link>
+                          </>
+                        )}
                         {user?.role === 'admin' && (
                           <>
                             <hr className="my-2" />
@@ -278,86 +355,114 @@ const Header: React.FC = () => {
         </div>
 
         {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden py-3 sm:py-4 border-t bg-white/98"
-          >
-            <div className="flex flex-col space-y-1">
-              {user?.role !== 'company' && (
-                <Link to="/" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2" onClick={() => setIsMenuOpen(false)}>
-                  Home
-                </Link>
-              )}
-              {user?.role === 'company' ? (
-                <MobileNavDropdown title="Company Panel" path="/company/dashboard" submenu={companyPrivateSubmenu} closeMenu={() => setIsMenuOpen(false)} />
-              ) : (
-                <>
-                  <MobileNavDropdown title="Learning" path="/learning" submenu={learningSubmenu} closeMenu={() => setIsMenuOpen(false)} />
-                  <MobileNavDropdown title="Earning" path="/earning" submenu={earningSubmenu} closeMenu={() => setIsMenuOpen(false)} />
-                  <MobileNavDropdown title="Company" path="/companies" submenu={companyPublicSubmenu} closeMenu={() => setIsMenuOpen(false)} />
-                  <MobileNavDropdown title="Community" path="/community" submenu={communitySubmenu} closeMenu={() => setIsMenuOpen(false)} />
-                </>
-              )}
-              
-              {/* Profile Section */}
-              <div className="border-t pt-2 mt-2">
-                {isAuthenticated ? (
-                  <>
-                    <div className="px-2 py-2 mb-2">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-mint-500 rounded-full flex items-center justify-center">
-                          <User className="w-6 h-6 text-white" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-gray-900 leading-tight">{user?.name}</p>
-                          <p className="text-xs text-gray-500 leading-tight max-w-[220px] sm:max-w-[260px] truncate">{user?.email}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <Link to="/dashboard" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
-                      Dashboard
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="lg:hidden fixed inset-x-0 top-14 sm:top-16 bottom-0 z-[70] bg-white backdrop-blur-sm border-t"
+            >
+              <div className="h-full overflow-y-auto">
+                <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-3 sm:py-4 flex flex-col space-y-1">
+                  {/* Home link (mobile) */}
+                  {user?.role !== 'company' && (
+                    <Link
+                      to="/"
+                      className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Home
                     </Link>
-                    <Link to="/profile" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
-                      Profile
-                    </Link>
-                    <Link to="/certificates" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
-                      Certificates
-                    </Link>
-                    <Link to="/wallet" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
-                      Wallet
-                    </Link>
-                    {user?.role === 'admin' && (
-                      <Link to="/admin" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
-                        Admin Panel
+                  )}
+                  {user?.role === 'company' ? (
+                    <>
+                      <Link
+                        to="/company/home"
+                        className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block"
+                        onClick={(e) => { handleCompanyNavClick(e, '/company/home'); setIsMenuOpen(false); }}
+                      >
+                        Company Home
                       </Link>
+                      <MobileNavDropdown title="Company Panel" path="/company/home" submenu={companyPrivateSubmenu} closeMenu={() => setIsMenuOpen(false)} />
+                    </>
+                  ) : (
+                    <>
+                      <MobileNavDropdown title="Learning" path="/learning" submenu={learningSubmenu} closeMenu={() => setIsMenuOpen(false)} />
+                      <MobileNavDropdown title="Earning" path="/earning" submenu={earningSubmenu} closeMenu={() => setIsMenuOpen(false)} />
+                      <MobileNavDropdown title="Company" path="/companies" submenu={companyPublicSubmenu} closeMenu={() => setIsMenuOpen(false)} />
+                      <MobileNavDropdown title="Community" path="/community" submenu={communitySubmenu} closeMenu={() => setIsMenuOpen(false)} />
+                    </>
+                  )}
+
+                  {/* Profile Section */}
+                  <div className="border-t pt-2 mt-2">
+                    {isAuthenticated ? (
+                      <>
+                        <div className="px-2 py-2 mb-2">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-10 h-10 bg-mint-500 rounded-full flex items-center justify-center">
+                              <User className="w-6 h-6 text-white" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-sm font-medium text-gray-900 leading-tight">{user?.name}</p>
+                              <p className="text-xs text-gray-500 leading-tight max-w-[220px] sm:max-w-[260px] truncate">{user?.email}</p>
+                            </div>
+                          </div>
+                        </div>
+                        {user?.role === 'company' ? (
+                          <>
+                            <Link to="/company/dashboard" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
+                              Dashboard
+                            </Link>
+                          </>
+                        ) : (
+                          <>
+                            <Link to="/dashboard" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
+                              Dashboard
+                            </Link>
+                            <Link to="/profile" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
+                              Profile
+                            </Link>
+                            <Link to="/certificates" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
+                              Certificates
+                            </Link>
+                            <Link to="/wallet" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
+                              Wallet
+                            </Link>
+                          </>
+                        )}
+                        {user?.role === 'admin' && (
+                          <Link to="/admin" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
+                            Admin Panel
+                          </Link>
+                        )}
+                        <button onClick={() => {handleLogout(); setIsMenuOpen(false);}} className="text-left text-base font-medium text-red-600 hover:text-red-700 transition-colors py-2 w-full">
+                          Logout
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex items-center space-x-3 px-2 py-2 mb-2">
+                          <div className="w-10 h-10 bg-gray-400 rounded-full flex items-center justify-center">
+                            <User className="w-6 h-6 text-white" />
+                          </div>
+                          <span className="text-sm font-medium text-gray-700">Account</span>
+                        </div>
+                        <Link to="/login" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
+                          Sign In
+                        </Link>
+                        <Link to="/register" className="text-base font-medium text-mint-600 hover:text-mint-700 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
+                          Sign Up
+                        </Link>
+                      </>
                     )}
-                    <button onClick={() => {handleLogout(); setIsMenuOpen(false);}} className="text-left text-base font-medium text-red-600 hover:text-red-700 transition-colors py-2 w-full">
-                      Logout
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <div className="flex items-center space-x-3 px-2 py-2 mb-2">
-                      <div className="w-10 h-10 bg-gray-400 rounded-full flex items-center justify-center">
-                        <User className="w-6 h-6 text-white" />
-                      </div>
-                      <span className="text-sm font-medium text-gray-700">Account</span>
-                    </div>
-                    <Link to="/login" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
-                      Sign In
-                    </Link>
-                    <Link to="/register" className="text-base font-medium text-mint-600 hover:text-mint-700 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
-                      Sign Up
-                    </Link>
-                  </>
-                )}
+                  </div>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
     </motion.header>
   );

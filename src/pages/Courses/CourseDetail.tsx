@@ -10,7 +10,6 @@ import {
   Download,
   MessageSquare,
   ChevronDown,
-  ChevronUp,
   Lock,
   CheckCircle,
   Sparkles,
@@ -472,6 +471,25 @@ const CourseDetail: React.FC = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                onClick={async () => {
+                  const shareData = {
+                    title: courseData.title,
+                    text: `Check out this course: ${courseData.title}`,
+                    url: window.location.href
+                  };
+                  
+                  try {
+                    if (navigator.share) {
+                      await navigator.share(shareData);
+                    } else {
+                      // Fallback: copy to clipboard
+                      await navigator.clipboard.writeText(window.location.href);
+                      alert('Course link copied to clipboard!');
+                    }
+                  } catch (err) {
+                    console.log('Share failed:', err);
+                  }
+                }}
                 className="w-full mt-6 py-3 border border-gray-200 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition-colors flex items-center justify-center gap-2"
               >
                 <Share2 className="w-4 h-4" />
@@ -646,13 +664,13 @@ const CourseDetail: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* Floating Enroll Button */}
+      {/* Floating Enroll Button - Moved to left side */}
       {!courseData.isPurchased && (
         <motion.div
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1 }}
-          className="fixed bottom-6 right-6 z-50"
+          className="fixed bottom-6 left-6 z-50"
         >
           <motion.button
             whileHover={{ scale: 1.05 }}

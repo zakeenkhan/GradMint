@@ -364,14 +364,14 @@ const WalletDashboard: React.FC = () => {
   const OverviewTab = () => (
     <div className="space-y-6">
       {/* Balance Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-r from-mint-600 to-mint-700 rounded-xl p-6 text-white"
+          className="bg-gradient-to-r from-mint-600 to-mint-700 rounded-xl p-4 sm:p-6 text-white overflow-hidden"
         >
-          <div className="flex items-center justify-between mb-4">
-            <Wallet className="w-8 h-8" />
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
+            <Wallet className="w-6 h-6 sm:w-8 sm:h-8" />
             <button
               onClick={() => setShowBalance(!showBalance)}
               className="p-1 hover:bg-white/20 rounded"
@@ -379,8 +379,8 @@ const WalletDashboard: React.FC = () => {
               {showBalance ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" />}
             </button>
           </div>
-          <p className="text-mint-100 text-sm mb-2">Available Balance</p>
-          <p className="text-3xl font-bold">
+          <p className="text-mint-100 text-xs sm:text-sm mb-1.5 sm:mb-2">Available Balance</p>
+          <p className="text-2xl sm:text-3xl font-bold break-words">
             {showBalance ? `${walletData.currency} ${walletData.available.toLocaleString()}` : '••••••'}
           </p>
         </motion.div>
@@ -389,13 +389,13 @@ const WalletDashboard: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white rounded-xl p-6 shadow-lg"
+          className="bg-white rounded-xl p-4 sm:p-6 shadow-lg overflow-hidden"
         >
-          <div className="flex items-center mb-4">
-            <Clock className="w-8 h-8 text-yellow-600" />
+          <div className="flex items-center mb-3 sm:mb-4">
+            <Clock className="w-6 h-6 sm:w-8 sm:h-8 text-yellow-600" />
           </div>
-          <p className="text-gray-600 text-sm mb-2">Pending Payments</p>
-          <p className="text-2xl font-bold text-gray-900">
+          <p className="text-gray-600 text-xs sm:text-sm mb-1.5 sm:mb-2">Pending Payments</p>
+          <p className="text-xl sm:text-2xl font-bold text-gray-900 break-words">
             {walletData.currency} {walletData.pending.toLocaleString()}
           </p>
         </motion.div>
@@ -404,52 +404,52 @@ const WalletDashboard: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white rounded-xl p-6 shadow-lg"
+          className="bg-white rounded-xl p-4 sm:p-6 shadow-lg overflow-hidden"
         >
-          <div className="flex items-center mb-4">
-            <TrendingUp className="w-8 h-8 text-blue-600" />
+          <div className="flex items-center mb-3 sm:mb-4">
+            <TrendingUp className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600" />
           </div>
-          <p className="text-gray-600 text-sm mb-2">Total Earned</p>
-          <p className="text-2xl font-bold text-gray-900">
+          <p className="text-gray-600 text-xs sm:text-sm mb-1.5 sm:mb-2">Total Earned</p>
+          <p className="text-xl sm:text-2xl font-bold text-gray-900 break-words">
             {walletData.currency} {walletData.total.toLocaleString()}
           </p>
         </motion.div>
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-xl shadow-lg p-6">
-        <h3 className="text-lg font-semibold mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 overflow-hidden">
+        <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Quick Actions</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
           <button
             onClick={() => setShowWithdrawModal(true)}
-            className="flex items-center p-4 border-2 border-mint-200 rounded-lg hover:border-mint-400 hover:bg-mint-50 transition-colors"
+            className="flex items-center p-3 sm:p-4 border-2 border-mint-200 rounded-lg hover:border-mint-400 hover:bg-mint-50 transition-colors"
           >
-            <ArrowUpRight className="w-6 h-6 text-mint-600 mr-3" />
-            <div className="text-left">
-              <p className="font-medium">Withdraw Funds</p>
-              <p className="text-sm text-gray-600">Transfer to bank or mobile wallet</p>
+            <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 text-mint-600 mr-2 sm:mr-3 flex-shrink-0" />
+            <div className="text-left min-w-0">
+              <p className="font-medium text-sm sm:text-base">Withdraw Funds</p>
+              <p className="text-xs sm:text-sm text-gray-600 truncate">Transfer to bank or mobile wallet</p>
             </div>
           </button>
 
           <button 
             onClick={downloadStatement}
-            className="flex items-center p-4 border-2 border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors"
+            className="flex items-center p-3 sm:p-4 border-2 border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors"
           >
-            <Download className="w-6 h-6 text-gray-600 mr-3" />
-            <div className="text-left">
-              <p className="font-medium">Download Statement</p>
-              <p className="text-sm text-gray-600">Get transaction history</p>
+            <Download className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 mr-2 sm:mr-3 flex-shrink-0" />
+            <div className="text-left min-w-0">
+              <p className="font-medium text-sm sm:text-base">Download Statement</p>
+              <p className="text-xs sm:text-sm text-gray-600 truncate">Get transaction history</p>
             </div>
           </button>
 
           <button 
             onClick={() => setShowSettingsModal(true)}
-            className="flex items-center p-4 border-2 border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors"
+            className="flex items-center p-3 sm:p-4 border-2 border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-colors"
           >
-            <Settings className="w-6 h-6 text-gray-600 mr-3" />
-            <div className="text-left">
-              <p className="font-medium">Payment Settings</p>
-              <p className="text-sm text-gray-600">Manage withdrawal methods</p>
+            <Settings className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 mr-2 sm:mr-3 flex-shrink-0" />
+            <div className="text-left min-w-0">
+              <p className="font-medium text-sm sm:text-base">Payment Settings</p>
+              <p className="text-xs sm:text-sm text-gray-600 truncate">Manage withdrawal methods</p>
             </div>
           </button>
         </div>
@@ -786,19 +786,19 @@ const WalletDashboard: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
+      <div className="bg-white shadow-sm border-b overflow-hidden">
+        <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+            <div className="flex items-start sm:items-center gap-2 sm:gap-3 w-full sm:w-auto">
               <BackButton fallbackPath="/earning" />
-              <div>
-                <h1 className="text-3xl font-bold text-gray-900">Wallet & Payments</h1>
-                <p className="text-gray-600 mt-1">Manage your earnings and withdrawals</p>
+              <div className="flex-1 min-w-0">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 truncate">Wallet & Payments</h1>
+                <p className="text-sm sm:text-base text-gray-600 mt-0.5 sm:mt-1">Manage your earnings and withdrawals</p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <button className="flex items-center px-4 py-2 bg-mint-100 text-mint-700 rounded-lg hover:bg-mint-200">
-                <Shield className="w-4 h-4 mr-2" />
+            <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
+              <button className="flex items-center px-3 sm:px-4 py-2 text-sm bg-mint-100 text-mint-700 rounded-lg hover:bg-mint-200">
+                <Shield className="w-4 h-4 mr-1.5 sm:mr-2" />
                 Secure
               </button>
             </div>
@@ -807,13 +807,13 @@ const WalletDashboard: React.FC = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="container mx-auto px-4 py-6">
-        <div className="flex gap-6 overflow-x-auto whitespace-nowrap border-b mb-6">
+      <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-6">
+        <div className="flex gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-b mb-4 sm:mb-6 -mx-3 sm:mx-0 px-3 sm:px-0">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`pb-3 px-2 border-b-2 transition-colors shrink-0 ${
+            className={`pb-2 sm:pb-3 px-2 sm:px-3 border-b-2 transition-colors shrink-0 text-sm sm:text-base ${
               activeTab === 'overview'
-                ? 'border-mint-600 text-mint-600'
+                ? 'border-mint-600 text-mint-600 font-medium'
                 : 'border-transparent text-gray-600 hover:text-gray-800'
             }`}
           >
@@ -821,9 +821,9 @@ const WalletDashboard: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('transactions')}
-            className={`pb-3 px-2 border-b-2 transition-colors shrink-0 ${
+            className={`pb-2 sm:pb-3 px-2 sm:px-3 border-b-2 transition-colors shrink-0 text-sm sm:text-base ${
               activeTab === 'transactions'
-                ? 'border-mint-600 text-mint-600'
+                ? 'border-mint-600 text-mint-600 font-medium'
                 : 'border-transparent text-gray-600 hover:text-gray-800'
             }`}
           >
@@ -831,9 +831,9 @@ const WalletDashboard: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('withdraw')}
-            className={`pb-3 px-2 border-b-2 transition-colors shrink-0 ${
+            className={`pb-2 sm:pb-3 px-2 sm:px-3 border-b-2 transition-colors shrink-0 text-sm sm:text-base ${
               activeTab === 'withdraw'
-                ? 'border-mint-600 text-mint-600'
+                ? 'border-mint-600 text-mint-600 font-medium'
                 : 'border-transparent text-gray-600 hover:text-gray-800'
             }`}
           >

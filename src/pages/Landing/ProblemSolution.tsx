@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   TrendingDown,
@@ -59,7 +58,7 @@ const ProblemSolution: React.FC = () => {
       icon: Briefcase,
       title: "Learn While Earning",
       description: "Progressive micro-tasks and projects that let students earn money while building their portfolio and gaining experience.",
-      benefit: "Earn PKR 50,000+/month",
+      benefit: "Earn PKR 50k Month ",
       color: "text-blue-600"
     },
     {
@@ -114,7 +113,7 @@ const ProblemSolution: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
             {problems.map((problem, index) => (
               <motion.div
                 key={index}
@@ -122,7 +121,7 @@ const ProblemSolution: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-lg sm:rounded-xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-shadow"
+                className="bg-white rounded-lg sm:rounded-xl p-3 sm:p-5 md:p-6 shadow-lg hover:shadow-xl transition-shadow"
               >
                 <div className="flex items-center mb-3 sm:mb-4">
                   <div className="p-2 sm:p-3 bg-red-50 rounded-lg">
@@ -174,7 +173,7 @@ const ProblemSolution: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
             {solutions.map((solution, index) => (
               <motion.div
                 key={index}
@@ -182,7 +181,7 @@ const ProblemSolution: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-lg sm:rounded-xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-mint-500"
+                className="bg-white rounded-lg sm:rounded-xl p-3 sm:p-5 md:p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-mint-500"
               >
                 <div className="flex items-center mb-4">
                   <div className="p-3 bg-mint-50 rounded-lg">
@@ -240,28 +239,7 @@ const ProblemSolution: React.FC = () => {
         </motion.div>
 
         {/* Call to Action */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-12 sm:mt-16 text-center"
-        >
-          <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4 px-4">
-            Ready to Transform Your Career?
-          </h3>
-          <p className="text-base sm:text-lg text-gray-600 mb-6 sm:mb-8 max-w-2xl mx-auto px-4">
-            Join thousands of graduates who are already building successful careers through GradMint's 
-            innovative learn-to-earn platform.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
-            <Link to="/learning" className="bg-mint-600 text-white px-6 sm:px-8 py-3 rounded-lg hover:bg-mint-700 transition-colors font-semibold text-sm sm:text-base text-center">
-              Start Learning Today
-            </Link>
-            <Link to="/assessment" className="border-2 border-mint-600 text-mint-600 px-6 sm:px-8 py-3 rounded-lg hover:bg-mint-50 transition-colors font-semibold text-sm sm:text-base text-center">
-              Take Free Assessment
-            </Link>
-          </div>
-        </motion.div>
+      
       </div>
     </section>
   );

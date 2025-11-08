@@ -55,17 +55,19 @@ const CompanyLanding: React.FC = () => {
     return matchesSearch && matchesIndustry && matchesLocation;
   });
 
+  
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-mint-900 text-white overflow-hidden">
+      <div id="company-hero" className="relative bg-gradient-to-br from-navy-900 via-navy-800 to-mint-900 text-white overflow-hidden">
         {/* Animated Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-96 h-96 bg-mint-500 rounded-full blur-3xl animate-pulse"></div>
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500 rounded-full blur-3xl animate-pulse delay-1000"></div>
         </div>
 
-        <div className="container mx-auto px-4 py-20 relative z-10">
+        <div className="container mx-auto px-4 py-16 md:py-20 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -82,7 +84,7 @@ const CompanyLanding: React.FC = () => {
               <span className="text-sm font-medium text-mint-300">AI-Powered Career Matching</span>
             </motion.div>
 
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">
               Where Talent Meets
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-mint-400 to-mint-600"> Opportunity</span>
             </h1>
@@ -107,6 +109,7 @@ const CompanyLanding: React.FC = () => {
                 Complete Your Profile
               </button>
             </div>
+            {/* Scroll control removed on request */}
           </motion.div>
 
           {/* Stats Section */}
@@ -114,7 +117,7 @@ const CompanyLanding: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16"
+            className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 md:mt-16"
           >
             {[
               { icon: Building, label: 'Verified Companies', value: '150+' },
@@ -140,7 +143,7 @@ const CompanyLanding: React.FC = () => {
       </div>
 
       {/* Company Explorer Section */}
-      <div id="company-explorer" className="container mx-auto px-4 py-16">
+      <div id="company-explorer" className="container mx-auto px-4 pt-8 sm:pt-10 pb-12 sm:pb-16 scroll-mt-24 sm:scroll-mt-28">
         {/* Search and Filters */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -212,7 +215,7 @@ const CompanyLanding: React.FC = () => {
         </motion.div>
 
         {/* Company Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {filteredCompanies.map((company, index) => (
             <motion.div
               key={company.id}
@@ -221,37 +224,37 @@ const CompanyLanding: React.FC = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -8, boxShadow: '0 20px 40px rgba(0, 200, 150, 0.15)' }}
-              className="bg-white rounded-xl shadow-lg p-6 cursor-pointer border-2 border-transparent hover:border-mint-500 transition-all"
+              className="bg-white rounded-xl shadow-lg p-2.5 sm:p-5 cursor-pointer border-2 border-transparent hover:border-mint-500 transition-all"
               onClick={() => navigate(`/company/${company.id}`, { state: { company } })}
             >
               {/* Company Header */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-14 h-14 bg-gradient-to-br from-mint-500 to-mint-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">
+              <div className="flex items-start justify-between mb-2">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-11 h-11 sm:w-14 sm:h-14 bg-gradient-to-br from-mint-500 to-mint-600 rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-xl flex-shrink-0">
                     {company.name.charAt(0)}
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-gray-900">{company.name}</h3>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <h3 className="font-bold text-gray-900 text-sm sm:text-lg truncate max-w-[130px] sm:max-w-[180px]">{company.name}</h3>
                       {company.verified && (
                         <CheckCircle className="w-4 h-4 text-mint-600" />
                       )}
                     </div>
-                    <p className="text-sm text-gray-600">{company.industry}</p>
+                    <p className="text-[11px] sm:text-sm text-gray-600 truncate max-w-[180px]">{company.industry}</p>
                   </div>
                 </div>
               </div>
 
               {/* Description */}
-              <p className="text-sm text-gray-600 mb-4 line-clamp-2">{company.description}</p>
+              <p className="text-[11px] sm:text-sm text-gray-600 mb-2 leading-snug line-clamp-2 break-words whitespace-normal">{company.description}</p>
 
               {/* Stats */}
-              <div className="flex items-center gap-4 mb-4 text-sm">
-                <div className="flex items-center gap-1">
-                  <MapPin className="w-4 h-4 text-gray-400" />
-                  <span className="text-gray-600">{company.location}</span>
+              <div className="flex items-center justify-between mb-2 text-[11px] sm:text-sm gap-2 min-w-0">
+                <div className="flex items-center gap-1 min-w-0">
+                  <MapPin className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                  <span className="text-gray-600 truncate max-w-[110px] sm:max-w-[180px]">{company.location}</span>
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 flex-shrink-0">
                   <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                   <span className="font-semibold text-gray-900">{company.rating}</span>
                   <span className="text-gray-500">({company.reviewCount})</span>
@@ -259,10 +262,10 @@ const CompanyLanding: React.FC = () => {
               </div>
 
               {/* Open Roles Badge */}
-              <div className="flex items-center justify-between pt-4 border-t">
+              <div className="flex items-center justify-between pt-2 border-t">
                 <div className="flex items-center gap-2">
                   <Briefcase className="w-4 h-4 text-mint-600" />
-                  <span className="text-sm font-semibold text-gray-900">
+                  <span className="text-xs sm:text-sm font-semibold text-gray-900 leading-snug">
                     {company.openRoles} Open Roles
                   </span>
                 </div>
@@ -310,6 +313,8 @@ const CompanyLanding: React.FC = () => {
           </motion.div>
         </div>
       </div>
+
+      {/* Floating scroll control removed on request */}
     </div>
   );
 };

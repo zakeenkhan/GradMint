@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -20,6 +20,10 @@ const Login: React.FC = () => {
   const [error, setError] = useState('');
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const nextParam = params.get('next') || '';
+  const safeNext = nextParam.startsWith('/') ? nextParam : '';
 
   const {
     register,
@@ -32,8 +36,14 @@ const Login: React.FC = () => {
   const onSubmit = async (data: LoginFormData) => {
     try {
       setError('');
-      await login(data);
-      navigate('/');
+      const user = await login(data);
+      // Redirect honoring ?next= if provided and safe
+      if (safeNext) {
+        navigate(safeNext);
+        return;
+      }
+      // Otherwise, role-based default
+      navigate(user?.role === 'company' ? '/company/home' : '/');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Invalid email or password');
     }
@@ -48,8 +58,12 @@ const Login: React.FC = () => {
         email: 'zakeenkhann@gmail.com',
         password: 'Zakeen123@' // In real implementation, this would be handled by OAuth
       };
-      await login(mockCredentials);
-      navigate('/');
+      const user = await login(mockCredentials);
+      if (safeNext) {
+        navigate(safeNext);
+        return;
+      }
+      navigate(user?.role === 'company' ? '/company/home' : '/');
     } catch (err) {
       setError('Google login failed. Please try again.');
     }
@@ -64,8 +78,12 @@ const Login: React.FC = () => {
         email: 'zakeenkhann@gmail.com',
         password: 'Zakeen123@' // In real implementation, this would be handled by OAuth
       };
-      await login(mockCredentials);
-      navigate('/dashboard');
+      const user = await login(mockCredentials);
+      if (safeNext) {
+        navigate(safeNext);
+        return;
+      }
+      navigate(user?.role === 'company' ? '/company/home' : '/dashboard');
     } catch (err) {
       setError('LinkedIn login failed. Please try again.');
     }

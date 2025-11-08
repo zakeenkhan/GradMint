@@ -62,8 +62,9 @@ const Register: React.FC = () => {
         role: data.role as 'student' | 'company',
         gradYear: data.gradYear ? parseInt(data.gradYear) : undefined,
       });
-      // Redirect to landing page after successful registration
-      navigate('/login');
+      // Redirect to login; company users go to company home after login
+      const next = (accountType === 'company') ? '/company/home' : '/';
+      navigate(`/login?next=${encodeURIComponent(next)}`);
     } catch (err: any) {
       setError(err.message || err.response?.data?.message || 'Registration failed. Please try again.');
     }
@@ -425,7 +426,7 @@ const Register: React.FC = () => {
                   role: 'student' as const,
                   city: 'Islamabad'
                 });
-                navigate('/login');
+                navigate('/login?next=/');
               }}
               className="flex justify-center items-center px-4 py-2 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
             >
@@ -459,7 +460,7 @@ const Register: React.FC = () => {
                   role: 'student' as const,
                   city: 'Islamabad'
                 });
-                navigate('/login');
+                navigate('/login?next=/');
               }}
               className="flex justify-center items-center px-4 py-2 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
             >

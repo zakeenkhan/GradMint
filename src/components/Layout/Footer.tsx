@@ -5,10 +5,10 @@ import { GraduationCap, Facebook, Twitter, Linkedin, Github, Mail, Phone, MapPin
 const Footer: React.FC = () => {
   return (
     <footer className="bg-navy-500 text-white">
-      <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-8 sm:py-10 md:py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-8 sm:py-10 md:py-12 pb-24 sm:pb-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {/* Brand Section */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div className="col-span-2 sm:col-span-1">
             <div className="flex items-center space-x-2 mb-3 sm:mb-4">
               <GraduationCap className="h-6 w-6 sm:h-8 sm:w-8 text-mint-400" />
               <span className="font-poppins font-bold text-lg sm:text-xl">GradMint</span>
@@ -34,8 +34,8 @@ const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-poppins font-semibold text-base sm:text-lg mb-3 sm:mb-4">Quick Links</h3>
-            <ul className="space-y-1.5 sm:space-y-2">
+            <h3 className="font-poppins font-semibold text-sm sm:text-lg mb-2 sm:mb-3">Quick Links</h3>
+            <ul className="space-y-1 sm:space-y-2">
               <li>
                 <Link to="/about" className="text-gray-300 hover:text-mint-400 transition-colors text-sm sm:text-base block py-1">
                   About Us
@@ -66,13 +66,9 @@ const Footer: React.FC = () => {
 
           {/* Resources */}
           <div>
-            <h3 className="font-poppins font-semibold text-base sm:text-lg mb-3 sm:mb-4">Resources</h3>
-            <ul className="space-y-1.5 sm:space-y-2">
-              <li>
-                <Link to="/blog" className="text-gray-300 hover:text-mint-400 transition-colors text-sm sm:text-base block py-1">
-                  Blog
-                </Link>
-              </li>
+            <h3 className="font-poppins font-semibold text-sm sm:text-lg mb-2 sm:mb-3">Resources</h3>
+            <ul className="space-y-1 sm:space-y-2">
+      
               <li>
                 <Link to="/career-guide" className="text-gray-300 hover:text-mint-400 transition-colors text-sm sm:text-base block py-1">
                   Career Guide
@@ -103,8 +99,8 @@ const Footer: React.FC = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="font-poppins font-semibold text-base sm:text-lg mb-3 sm:mb-4">Contact Us</h3>
-            <ul className="space-y-2 sm:space-y-3">
+            <h3 className="font-poppins font-semibold text-sm sm:text-lg mb-2 sm:mb-3">Contact Us</h3>
+            <ul className="space-y-1.5 sm:space-y-3">
               <li className="flex items-start space-x-2">
                 <MapPin className="h-4 w-4 text-mint-400 mt-0.5 flex-shrink-0" />
                 <span className="text-gray-300 text-sm sm:text-base">

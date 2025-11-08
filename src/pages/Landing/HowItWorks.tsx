@@ -48,7 +48,7 @@ const HowItWorks: React.FC = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 lg:gap-8">
           {steps.map((step, index) => (
             <motion.div
               key={index}
@@ -58,12 +58,12 @@ const HowItWorks: React.FC = () => {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="bg-white rounded-lg sm:rounded-xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
-                <div className={`${step.color} w-12 h-12 sm:w-16 sm:h-16 rounded-lg flex items-center justify-center mb-3 sm:mb-4`}>
-                  <step.icon className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
+              <div className="bg-white rounded-lg sm:rounded-xl p-3 sm:p-5 md:p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
+                <div className={`${step.color} w-10 h-10 sm:w-14 sm:h-14 rounded-lg flex items-center justify-center mb-3 sm:mb-4`}>
+                  <step.icon className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
                 </div>
                 
-                <h3 className="text-lg sm:text-xl font-poppins font-semibold text-gray-900 mb-2 sm:mb-3">
+                <h3 className="text-base sm:text-xl font-poppins font-semibold text-gray-900 mb-2 sm:mb-3">
                   {step.title}
                 </h3>
                 

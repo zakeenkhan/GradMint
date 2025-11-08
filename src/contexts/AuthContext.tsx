@@ -3,7 +3,7 @@ import { User, AuthState, LoginCredentials, RegisterData } from '../types';
 import { authService } from '../services/auth';
 
 interface AuthContextType extends AuthState {
-  login: (credentials: LoginCredentials) => Promise<void>;
+  login: (credentials: LoginCredentials) => Promise<User>;
   register: (data: RegisterData) => Promise<void>;
   logout: () => void;
   updateUser: (user: User) => void;
@@ -31,6 +31,42 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     loading: true,
   });
 
+  // Migrate legacy localStorage to per-user keys
+  const migrateLocalKeys = (user: any) => {
+    try {
+      const userKey = user?.id || user?.email;
+      if (!userKey) return;
+      const last = localStorage.getItem('lastPurchaseUser');
+      if (!last || last !== String(userKey)) {
+        // If we can't confirm ownership, do not migrate legacy globals
+        return;
+      }
+      // enrolledCourses
+      const legacyEnrolled = JSON.parse(localStorage.getItem('enrolledCourses') || '[]');
+      if (Array.isArray(legacyEnrolled) && legacyEnrolled.length) {
+        const perUserKey = `enrolledCourses_${userKey}`;
+        const existing = JSON.parse(localStorage.getItem(perUserKey) || '[]');
+        const merged = Array.from(new Set([...(Array.isArray(existing) ? existing : []), ...legacyEnrolled]));
+        localStorage.setItem(perUserKey, JSON.stringify(merged));
+        localStorage.removeItem('enrolledCourses');
+      }
+      // purchasedCourses
+      const legacyPurchased = JSON.parse(localStorage.getItem('purchasedCourses') || '[]');
+      if (Array.isArray(legacyPurchased) && legacyPurchased.length) {
+        const perUserPurchKey = `purchasedCourses_${userKey}`;
+        const existingP = JSON.parse(localStorage.getItem(perUserPurchKey) || '[]');
+        const mergedP = Array.isArray(existingP) ? [...existingP] : [];
+        legacyPurchased.forEach((p: any) => {
+          if (!mergedP.some((m: any) => m.courseId === p.courseId && m.purchaseDate === p.purchaseDate)) {
+            mergedP.push(p);
+          }
+        });
+        localStorage.setItem(perUserPurchKey, JSON.stringify(mergedP));
+        localStorage.removeItem('purchasedCourses');
+      }
+    } catch {}
+  };
+
   useEffect(() => {
     // Check for stored token on mount
     const token = localStorage.getItem('token');
@@ -39,6 +75,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     if (token && userStr) {
       try {
         const user = JSON.parse(userStr);
+        migrateLocalKeys(user);
         setAuthState({
           user,
           token,
@@ -56,7 +93,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   }, []);
 
-  const login = async (credentials: LoginCredentials) => {
+  const login = async (credentials: LoginCredentials): Promise<User> => {
     try {
       const response = await authService.login(credentials);
       const { user, token } = response;
@@ -70,6 +107,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         isAuthenticated: true,
         loading: false,
       });
+      
+      migrateLocalKeys(user);
+      
+      return user;
     } catch (error) {
       console.error('Login error:', error);
       throw error;
