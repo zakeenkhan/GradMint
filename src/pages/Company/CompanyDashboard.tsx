@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Building, Users, Briefcase, DollarSign, Plus, Filter,
@@ -6,6 +7,7 @@ import {
   TrendingUp, Award, UserCheck, FileText, X
 } from 'lucide-react';
 import CandidateProfileView from '../../components/Company/CandidateProfileView';
+import { useAuth } from '../../contexts/AuthContext';
 
 interface Applicant {
   id: string;
@@ -24,9 +26,70 @@ interface Applicant {
 }
 
 const CompanyDashboard: React.FC = () => {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const userKey = (user as any)?.id || (user as any)?.email || 'anon';
+  const STORAGE_KEY = `gm_company_registration_${userKey}`;
+  const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+
+  const setWithExpiry = (key: string, value: any, ttlMs: number) => {
+    const now = new Date().getTime();
+    const item = { value, expiry: now + ttlMs };
+    try { localStorage.setItem(key, JSON.stringify(item)); } catch {}
+  };
+
+  const getWithExpiry = (key: string) => {
+    const itemStr = localStorage.getItem(key);
+    if (!itemStr) return null;
+    try {
+      const item = JSON.parse(itemStr);
+      if (new Date().getTime() > item.expiry) {
+        localStorage.removeItem(key);
+        return null;
+      }
+      return item.value;
+    } catch {
+      localStorage.removeItem(key);
+      return null;
+    }
+  };
   const [activeTab, setActiveTab] = useState('dashboard');
   const [showJobModal, setShowJobModal] = useState(false);
   const [selectedCandidate, setSelectedCandidate] = useState<any>(null);
+  const [companyName, setCompanyName] = useState<string>('');
+  const [settingsForm, setSettingsForm] = useState({
+    companyName: '',
+    website: '',
+    industry: '',
+    size: '',
+    contactName: '',
+    contactEmail: '',
+    contactPhone: '',
+    city: ''
+  });
+
+  useEffect(() => {
+    const stored = getWithExpiry(STORAGE_KEY);
+    if (stored) {
+      setCompanyName(stored.companyName || '');
+      setSettingsForm((prev) => ({ ...prev, ...stored }));
+    }
+  }, [STORAGE_KEY]);
+
+  const handleSettingsChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setSettingsForm(prev => ({ ...prev, [name]: value }));
+  };
+
+  const saveSettings = () => {
+    setWithExpiry(STORAGE_KEY, settingsForm, sevenDaysMs);
+    setCompanyName(settingsForm.companyName || '');
+    // lightweight feedback using existing toast system
+    setToast({ type: 'success', message: 'Settings saved' });
+    setTimeout(() => setToast(null), 2000);
+  };
 
   // Sample data
   const stats = {
@@ -165,6 +228,17 @@ const CompanyDashboard: React.FC = () => {
             <div className="text-left">
               <p className="font-medium">Post New Job</p>
               <p className="text-sm text-gray-600">Create task or internship</p>
+            </div>
+          </button>
+
+          <button
+            onClick={() => navigate('/company/post-task')}
+            className="flex items-center p-3 sm:p-4 border-2 border-purple-200 rounded-lg hover:border-purple-400 hover:bg-purple-50 transition-colors"
+          >
+            <FileText className="w-6 h-6 text-purple-600 mr-3" />
+            <div className="text-left">
+              <p className="font-medium">Post New Task</p>
+              <p className="text-sm text-gray-600">Students can bid on projects</p>
             </div>
           </button>
 
@@ -570,7 +644,7 @@ const CompanyDashboard: React.FC = () => {
             <div className="flex items-center gap-3">
               <button className="flex items-center px-4 py-2 bg-mint-100 text-mint-700 rounded-lg hover:bg-mint-200">
                 <Building className="w-4 h-4 mr-2" />
-                TechVision Solutions
+                {companyName || 'Your Company'}
               </button>
             </div>
           </div>
@@ -615,22 +689,88 @@ const CompanyDashboard: React.FC = () => {
             {activeTab === 'dashboard' && <DashboardTab />}
             {activeTab === 'applicants' && <ApplicantsTab />}
             {activeTab === 'jobs' && (
-              <div className="bg-white rounded-xl shadow-lg p-12 text-center">
-                <Briefcase className="w-16 h-16 mx-auto mb-4 text-gray-400" />
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Job Posts Management</h3>
-                <p className="text-gray-600 mb-4">View and manage all your job postings</p>
-                <button
-                  onClick={() => setShowJobModal(true)}
-                  className="px-6 py-3 bg-mint-600 text-white rounded-lg hover:bg-mint-700"
-                >
-                  Post New Job
-                </button>
+              <div className="bg-white rounded-xl shadow-lg p-8 sm:p-12 text-center">
+                <Briefcase className="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 text-gray-400" />
+                <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Posts Management</h3>
+                <p className="text-sm sm:text-base text-gray-600 mb-4">Create and manage your job posts and project tasks</p>
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+                  <button
+                    onClick={() => setShowJobModal(true)}
+                    className="px-5 sm:px-6 py-2.5 sm:py-3 bg-mint-600 text-white rounded-lg hover:bg-mint-700"
+                  >
+                    Post New Job
+                  </button>
+                  <button
+                    onClick={() => navigate('/company/post-task')}
+                    className="px-5 sm:px-6 py-2.5 sm:py-3 border border-gray-300 rounded-lg hover:bg-gray-50"
+                  >
+                    Post New Task
+                  </button>
+                </div>
               </div>
             )}
-            {(activeTab === 'wallet' || activeTab === 'settings') && (
-              <div className="bg-white rounded-xl shadow-lg p-12 text-center">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Coming Soon</h3>
-                <p className="text-gray-600">This feature is under development</p>
+            {activeTab === 'wallet' && (
+              <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900">Wallet</h3>
+                    <p className="text-gray-600 text-sm">Manage your company balance and transactions</p>
+                  </div>
+                  <button onClick={() => navigate('/wallet')} className="px-4 py-2 border rounded-lg hover:bg-gray-50">Open Full Wallet</button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-lg border bg-mint-50">
+                    <p className="text-sm text-gray-600">Current Balance</p>
+                    <p className="text-2xl font-bold text-mint-700">PKR {stats.paymentBalance.toLocaleString()}</p>
+                  </div>
+                  <div className="p-4 rounded-lg border">
+                    <p className="text-sm text-gray-600">Payout Status</p>
+                    <p className="text-gray-900">No pending payouts</p>
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <h4 className="font-semibold mb-3">Recent Transactions</h4>
+                  <div className="divide-y border rounded-lg">
+                    {[
+                      { id: 'TX1001', label: 'Task payout', amount: -12000, date: '2024-11-01' },
+                      { id: 'TX1002', label: 'Wallet top-up', amount: 50000, date: '2024-10-29' },
+                      { id: 'TX1003', label: 'Task payout', amount: -8000, date: '2024-10-25' }
+                    ].map(tx => (
+                      <div key={tx.id} className="flex items-center justify-between px-4 py-3">
+                        <div>
+                          <p className="font-medium text-gray-900">{tx.label}</p>
+                          <p className="text-sm text-gray-500">{new Date(tx.date).toLocaleDateString()}</p>
+                        </div>
+                        <span className={`${tx.amount < 0 ? 'text-red-600' : 'text-green-600'} font-semibold`}>
+                          {tx.amount < 0 ? '-' : '+'} PKR {Math.abs(tx.amount).toLocaleString()}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+            {activeTab === 'settings' && (
+              <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8">
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">Company Settings</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                    <input name="companyName" value={settingsForm.companyName} onChange={handleSettingsChange} className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500" placeholder="Your company name" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Contact Email</label>
+                    <input name="contactEmail" type="email" value={settingsForm.contactEmail} onChange={handleSettingsChange} className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500" placeholder="hr@company.com" />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Company Description</label>
+                    <textarea name="industry" rows={4} value={settingsForm.industry} onChange={handleSettingsChange} className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500" placeholder="What does your company do?" />
+                  </div>
+                </div>
+                <div className="flex justify-end gap-3 mt-6">
+                  <button className="px-5 py-2 border rounded-lg hover:bg-gray-50">Cancel</button>
+                  <button onClick={saveSettings} className="px-5 py-2 bg-mint-600 text-white rounded-lg hover:bg-mint-700">Save Changes</button>
+                </div>
               </div>
             )}
           </motion.div>

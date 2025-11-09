@@ -31,6 +31,7 @@ import CompanyHomeLanding from './pages/Company/CompanyHomeLanding';
 import CompanyDetail from './pages/Company/CompanyDetail';
 import CompanyApply from './pages/Company/CompanyApply';
 import PostTask from './pages/Company/PostTask';
+import PostJob from './pages/Company/PostJob';
 import TaskMessages from './pages/Company/TaskMessages';
 import CompanyRoute from './components/CompanyRoute';
 import CertificateSystem from './pages/Certificates/CertificateSystem';
@@ -200,6 +201,14 @@ function App() {
                 element={
                   <PrivateRoute>
                     <PostTask />
+                  </PrivateRoute>
+                } 
+              />
+              <Route 
+                path="/company/post-job" 
+                element={
+                  <PrivateRoute>
+                    <PostJob />
                   </PrivateRoute>
                 } 
               />

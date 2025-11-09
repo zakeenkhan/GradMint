@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode, useRef, useCallback } from 'react';
 import { User, AuthState, LoginCredentials, RegisterData } from '../types';
 import { authService } from '../services/auth';
 
@@ -30,6 +30,32 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     isAuthenticated: false,
     loading: true,
   });
+  const expiryTimerRef = useRef<number | null>(null);
+
+  const clearExpiryTimer = useCallback(() => {
+    if (expiryTimerRef.current) {
+      window.clearTimeout(expiryTimerRef.current);
+      expiryTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleExpiryLogout = useCallback((expiryTs: number) => {
+    clearExpiryTimer();
+    const remaining = Math.max(0, expiryTs - Date.now());
+    if (remaining === 0) {
+      // Already expired
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      localStorage.removeItem('token_expiry');
+      setAuthState({ user: null, token: null, isAuthenticated: false, loading: false });
+      return;
+    }
+    expiryTimerRef.current = window.setTimeout(() => {
+      // Auto-logout on expiry
+      try { localStorage.removeItem('token'); localStorage.removeItem('user'); localStorage.removeItem('token_expiry'); } catch {}
+      setAuthState({ user: null, token: null, isAuthenticated: false, loading: false });
+    }, remaining);
+  }, [clearExpiryTimer]);
 
   // Migrate legacy localStorage to per-user keys
   const migrateLocalKeys = (user: any) => {
@@ -71,10 +97,20 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     // Check for stored token on mount
     const token = localStorage.getItem('token');
     const userStr = localStorage.getItem('user');
+    const expiryStr = localStorage.getItem('token_expiry');
     
-    if (token && userStr) {
+    if (token && userStr && expiryStr) {
       try {
         const user = JSON.parse(userStr);
+        const expiryTs = Number(expiryStr);
+        if (Number.isNaN(expiryTs) || Date.now() >= expiryTs) {
+          // Expired
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+          localStorage.removeItem('token_expiry');
+          setAuthState(prev => ({ ...prev, loading: false }));
+          return;
+        }
         migrateLocalKeys(user);
         setAuthState({
           user,
@@ -82,16 +118,20 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           isAuthenticated: true,
           loading: false,
         });
+        scheduleExpiryLogout(expiryTs);
       } catch (error) {
         console.error('Error parsing stored user:', error);
         localStorage.removeItem('token');
         localStorage.removeItem('user');
+        localStorage.removeItem('token_expiry');
         setAuthState(prev => ({ ...prev, loading: false }));
       }
     } else {
       setAuthState(prev => ({ ...prev, loading: false }));
     }
-  }, []);
+    // Cleanup timer on unmount
+    return () => clearExpiryTimer();
+  }, [scheduleExpiryLogout, clearExpiryTimer]);
 
   const login = async (credentials: LoginCredentials): Promise<User> => {
     try {
@@ -100,6 +140,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
+      // Set token expiry to 24 hours from now
+      const expiryTs = Date.now() + 24 * 60 * 60 * 1000;
+      localStorage.setItem('token_expiry', String(expiryTs));
       
       setAuthState({
         user,
@@ -109,6 +152,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       });
       
       migrateLocalKeys(user);
+      scheduleExpiryLogout(expiryTs);
       
       return user;
     } catch (error) {
@@ -134,6 +178,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     } finally {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
+      localStorage.removeItem('token_expiry');
+      clearExpiryTimer();
       setAuthState({
         user: null,
         token: null,

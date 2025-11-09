@@ -85,6 +85,10 @@ const CompanyHomeLanding: React.FC = () => {
     const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
     setWithExpiry(STORAGE_KEY, formData, sevenDaysMs);
     setSaved(true);
+    // Redirect to the main company home after successful save
+    try {
+      navigate('/company/home');
+    } catch {}
   };
 
   const clearRegistration = () => {
@@ -227,13 +231,26 @@ const CompanyHomeLanding: React.FC = () => {
                   if (!saved) {
                     registerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   } else {
-                    navigate('/company/post-task');
+                    navigate('/company/post-job');
                   }
                 }}
                 className="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white rounded-lg hover:bg-white/20 transition-all font-semibold flex items-center justify-center gap-2"
               >
                 <FileText className="w-5 h-5" />
                 Post a Job
+              </button>
+              <button
+                onClick={() => {
+                  if (!saved) {
+                    registerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  } else {
+                    navigate('/company/post-task');
+                  }
+                }}
+                className="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white rounded-lg hover:bg-white/20 transition-all font-semibold flex items-center justify-center gap-2"
+              >
+                <FileText className="w-5 h-5" />
+                Post a Task
               </button>
             </div>
           </motion.div>
@@ -516,8 +533,15 @@ const CompanyHomeLanding: React.FC = () => {
               <div className="bg-white rounded-2xl border shadow-sm p-6 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900">Company registration saved</h3>
-                    <p className="text-gray-600">Quick actions to get started</p>
+         
+                   
+                    {formData.companyName && (
+                      <p className="mt-1 text-xm text-gray-500">
+                        Company: <span className="font-semibold text-gray-900">{formData.companyName}</span>
+                      </p>
+                      
+                    )}
+                     <p className="text-gray-600">Quick actions to get started</p>
                   </div>
                   <button onClick={clearRegistration} className="text-sm text-gray-600 hover:text-gray-900 underline">Edit details</button>
                 </div>
@@ -531,7 +555,7 @@ const CompanyHomeLanding: React.FC = () => {
                     <span className="font-medium text-gray-900">Go to Dashboard</span>
                   </button>
                   <button
-                    onClick={() => navigate('/company/post-task')}
+                    onClick={() => navigate('/company/post-job')}
                     className="w-full p-4 rounded-xl border hover:border-mint-500 hover:bg-mint-50 text-left flex items-center gap-3"
                   >
                     <FileText className="w-5 h-5 text-mint-600" />
@@ -612,7 +636,7 @@ const CompanyHomeLanding: React.FC = () => {
                   if (!saved) {
                     registerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   } else {
-                    navigate('/company/post-task');
+                    navigate('/company/post-job');
                   }
                 }}
                 className="px-8 py-4 bg-white text-mint-600 rounded-lg hover:bg-gray-100 transition-all transform hover:scale-105 font-semibold inline-flex items-center justify-center gap-2"

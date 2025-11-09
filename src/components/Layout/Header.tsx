@@ -119,7 +119,7 @@ const Header: React.FC = () => {
   };
 
   const learningSubmenu = [
-    { title: 'AI Assessment', path: '/ai-assessment' },
+    { title: 'Assessment', path: '/ai-assessment' },
     { title: 'Courses', path: '/courses' },
     { title: 'Certificates', path: '/certificates' },
   ];
@@ -133,19 +133,17 @@ const Header: React.FC = () => {
     { title: 'Task Marketplace', path: '/earning/marketplace' },
     // Link My Tasks directly to Quality Assurance tasks
     ...(hasPassedEvaluation ? [{ title: 'My Tasks', path: '/earning/marketplace?skill=quality-assurance' }] : []),
-    { title: 'Wallet', path: '/wallet' },
+    { title: 'My Wallet', path: '/wallet' },
   ];
 
   // Public Company submenu (for student side)
   const companyPublicSubmenu = [
-    { title: 'Explore Companies', path: '/companies' },
-    { title: 'Profile', path: '/portfolio' },
+    { title: 'Student Profile', path: '/portfolio' },
+    { title: 'Search Company ', path: '/companies' },
+  
   ];
 
-  // Private Company submenu (only for company-side users)
-  const companyPrivateSubmenu = [
-    { title: 'Company Home', path: '/company/home', onClick: handleCompanyNavClick },
-  ];
+  // (removed) Company private submenu no longer used; company links shown directly in mobile menu
 
   const communitySubmenu = [
     { title: 'Mentorship', path: '/community/mentorship' },
@@ -190,7 +188,7 @@ const Header: React.FC = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-            {/* Home (hide for company users) */}
+            {/* Home */}
             {user?.role !== 'company' && (
               <Link to="/" className="text-sm lg:text-base text-gray-700 hover:text-mint-500 transition-colors font-medium">
                 Home
@@ -205,7 +203,7 @@ const Header: React.FC = () => {
               transition={{ duration: 0.3 }}
             >
               {user?.role === 'company' ? (
-                <NavDropdown title="Company Panel" path="/company/home" submenu={companyPrivateSubmenu} onTopClick={handleCompanyNavClick} />
+                null
               ) : (
                 <>
                   <NavDropdown title="Learning" path="/learning" submenu={learningSubmenu} />
@@ -259,11 +257,25 @@ const Header: React.FC = () => {
                         {user?.role === 'company' ? (
                           <>
                             <Link
-                              to="/company/home"
+                              to="/company/dashboard"
                               className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
-                              onClick={(e) => { handleCompanyNavClick(e, '/company/home'); setIsProfileDropdownOpen(false); }}
+                              onClick={(e) => { handleCompanyNavClick(e, '/company/dashboard'); setIsProfileDropdownOpen(false); }}
                             >
-                              Company Home
+                              Dashboard
+                            </Link>
+                            <Link
+                              to="/company/post-job"
+                              className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
+                              onClick={(e) => { handleCompanyNavClick(e, '/company/post-job'); setIsProfileDropdownOpen(false); }}
+                            >
+                              Post Job
+                            </Link>
+                            <Link
+                              to="/company/post-task"
+                              className="block px-4 py-2 text-gray-700 hover:bg-mint-50 hover:text-mint-600"
+                              onClick={(e) => { handleCompanyNavClick(e, '/company/post-task'); setIsProfileDropdownOpen(false); }}
+                            >
+                              Post Task
                             </Link>
                           </>
                         ) : (
@@ -376,16 +388,7 @@ const Header: React.FC = () => {
                     </Link>
                   )}
                   {user?.role === 'company' ? (
-                    <>
-                      <Link
-                        to="/company/home"
-                        className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block"
-                        onClick={(e) => { handleCompanyNavClick(e, '/company/home'); setIsMenuOpen(false); }}
-                      >
-                        Company Home
-                      </Link>
-                      <MobileNavDropdown title="Company Panel" path="/company/home" submenu={companyPrivateSubmenu} closeMenu={() => setIsMenuOpen(false)} />
-                    </>
+                    null
                   ) : (
                     <>
                       <MobileNavDropdown title="Learning" path="/learning" submenu={learningSubmenu} closeMenu={() => setIsMenuOpen(false)} />
@@ -412,8 +415,14 @@ const Header: React.FC = () => {
                         </div>
                         {user?.role === 'company' ? (
                           <>
-                            <Link to="/company/dashboard" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={() => setIsMenuOpen(false)}>
+                            <Link to="/company/dashboard" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={(e) => { handleCompanyNavClick(e as any, '/company/dashboard'); setIsMenuOpen(false); }}>
                               Dashboard
+                            </Link>
+                            <Link to="/company/post-job" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={(e) => { handleCompanyNavClick(e as any, '/company/post-job'); setIsMenuOpen(false); }}>
+                              Post Job
+                            </Link>
+                            <Link to="/company/post-task" className="text-base font-medium text-gray-700 hover:text-mint-500 transition-colors py-2 block" onClick={(e) => { handleCompanyNavClick(e as any, '/company/post-task'); setIsMenuOpen(false); }}>
+                              Post Task
                             </Link>
                           </>
                         ) : (

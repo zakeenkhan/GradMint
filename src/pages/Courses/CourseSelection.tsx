@@ -36,11 +36,20 @@ interface Course {
   progress?: number;
 }
 
-// Build an HD Unsplash URL from a given thumbnail (ignores existing query params)
-const toHd = (url: string, w = 800, h = 500) => {
-  if (!url.startsWith('http')) return url;
-  const base = url.split('?')[0];
-  return `${base}?w=${w}&h=${h}&fit=crop&auto=format&q=80`;
+// Get the proper image path - now using direct Unsplash URLs for reliability
+const getImagePath = (path: string) => {
+  if (!path) return '';
+  // If it's already a full URL (Unsplash), return as is
+  if (path.startsWith('http')) return path;
+  
+  // Fallback for any local paths (though we're now using Unsplash URLs)
+  let cleanPath = path.replace(/^\/public\//, '/');
+  if (!cleanPath.startsWith('/')) {
+    cleanPath = `/${cleanPath}`;
+  }
+  
+  const publicUrl = process.env.PUBLIC_URL || '';
+  return `${publicUrl}${cleanPath}`;
 };
 
 const CourseSelection: React.FC = () => {
@@ -66,7 +75,7 @@ const CourseSelection: React.FC = () => {
       level: 'Beginner',
       rating: 4.8,
       students: 1234,
-      thumbnail: '/course-images/course-1.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Web Development',
       tags: ['React', 'JavaScript', 'Frontend'],
       description: 'Master the basics of React including components, hooks, and state management.',
@@ -84,7 +93,7 @@ const CourseSelection: React.FC = () => {
       level: 'Advanced',
       rating: 4.9,
       students: 856,
-      thumbnail: '/course-images/course-2.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Web Development',
       tags: ['TypeScript', 'JavaScript', 'Programming'],
       description: 'Deep dive into TypeScript for building scalable applications.'
@@ -99,7 +108,7 @@ const CourseSelection: React.FC = () => {
       level: 'Intermediate',
       rating: 4.7,
       students: 2341,
-      thumbnail: '/course-images/course-3.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Web Development',
       tags: ['Full Stack', 'Node.js', 'React'],
       description: 'Build complete web applications from frontend to backend.'
@@ -114,7 +123,7 @@ const CourseSelection: React.FC = () => {
       level: 'Intermediate',
       rating: 4.8,
       students: 1876,
-      thumbnail: '/course-images/course-4.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Data Science',
       tags: ['Python', 'Data Analysis', 'Pandas'],
       description: 'Learn data analysis and visualization with Python.',
@@ -130,7 +139,7 @@ const CourseSelection: React.FC = () => {
       level: 'Beginner',
       rating: 4.6,
       students: 1543,
-      thumbnail: '/course-images/course-5.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'UI/UX Design',
       tags: ['Design', 'Figma', 'User Experience'],
       description: 'Design intuitive and engaging user experiences.'
@@ -145,7 +154,7 @@ const CourseSelection: React.FC = () => {
       level: 'Intermediate',
       rating: 4.9,
       students: 987,
-      thumbnail: '/course-images/course-6.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'AI & ML',
       tags: ['Machine Learning', 'Python', 'AI'],
       description: 'Introduction to machine learning algorithms and applications.'
@@ -160,7 +169,7 @@ const CourseSelection: React.FC = () => {
       level: 'Advanced',
       rating: 4.7,
       students: 1205,
-      thumbnail: '/course-images/course-7.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Web Development',
       tags: ['Next.js', 'React', 'Server Components'],
       description: 'Build modern full-stack applications with Next.js and server components.'
@@ -175,7 +184,7 @@ const CourseSelection: React.FC = () => {
       level: 'Intermediate',
       rating: 4.9,
       students: 2156,
-      thumbnail: '/course-images/course-8.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'AI & ML',
       tags: ['AI', 'ChatGPT', 'Integration'],
       description: 'Learn to integrate AI and ChatGPT into your applications.',
@@ -191,7 +200,7 @@ const CourseSelection: React.FC = () => {
       level: 'Advanced',
       rating: 4.6,
       students: 743,
-      thumbnail: '/course-images/course-9.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Blockchain',
       tags: ['Blockchain', 'Web3', 'Smart Contracts'],
       description: 'Master blockchain technology and build decentralized applications.'
@@ -206,7 +215,7 @@ const CourseSelection: React.FC = () => {
       level: 'Intermediate',
       rating: 4.7,
       students: 1432,
-      thumbnail: '/course-images/course-10.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'DevOps',
       tags: ['DevOps', 'Cloud', 'AWS'],
       description: 'Deploy and manage scalable applications with modern DevOps practices.'
@@ -221,7 +230,7 @@ const CourseSelection: React.FC = () => {
       level: 'Beginner',
       rating: 4.8,
       students: 1098,
-      thumbnail: '/course-images/course-11.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Cybersecurity',
       tags: ['Security', 'Ethical Hacking', 'Protection'],
       description: 'Protect applications and systems from security threats.'
@@ -236,7 +245,7 @@ const CourseSelection: React.FC = () => {
       level: 'Intermediate',
       rating: 4.6,
       students: 1876,
-      thumbnail: '/course-images/course-12.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Mobile Development',
       tags: ['React Native', 'Mobile', 'Cross Platform'],
       description: 'Create cross-platform mobile apps for iOS and Android.'
@@ -251,7 +260,7 @@ const CourseSelection: React.FC = () => {
       level: 'Advanced',
       rating: 4.9,
       students: 654,
-      thumbnail: '/course-images/course-13.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'AI & ML',
       tags: ['Deep Learning', 'Neural Networks', 'TensorFlow'],
       description: 'Build intelligent applications with deep learning and neural networks.'
@@ -266,7 +275,7 @@ const CourseSelection: React.FC = () => {
       level: 'Intermediate',
       rating: 4.7,
       students: 987,
-      thumbnail: '/course-images/course-14.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Backend Development',
       tags: ['GraphQL', 'APIs', 'Backend'],
       description: 'Build efficient backend services with GraphQL and modern API design.'
@@ -281,7 +290,7 @@ const CourseSelection: React.FC = () => {
       level: 'Intermediate',
       rating: 4.8,
       students: 1321,
-      thumbnail: '/course-images/course-15.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1617040619263-41c5a9ca7521?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Mobile Development',
       tags: ['Flutter', 'Dart', 'Mobile'],
       description: 'Create beautiful cross-platform mobile apps with Flutter.'
@@ -296,7 +305,7 @@ const CourseSelection: React.FC = () => {
       level: 'Advanced',
       rating: 4.9,
       students: 765,
-      thumbnail: '/course-images/course-16.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Backend Development',
       tags: ['System Design', 'Architecture', 'Scalability'],
       description: 'Master advanced programming, system design, and software architecture.'
@@ -311,7 +320,7 @@ const CourseSelection: React.FC = () => {
       level: 'Advanced',
       rating: 4.8,
       students: 543,
-      thumbnail: '/course-images/course-17.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Data Science',
       tags: ['Apache Spark', 'Big Data', 'Data Engineering'],
       description: 'Build robust data pipelines and process big data with Apache Spark.'
@@ -326,7 +335,7 @@ const CourseSelection: React.FC = () => {
       level: 'Intermediate',
       rating: 4.7,
       students: 1098,
-      thumbnail: '/course-images/course-18.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Game Development',
       tags: ['Unity', 'Game Dev', '3D'],
       description: 'Create engaging 2D and 3D games with Unity engine.'
@@ -341,7 +350,7 @@ const CourseSelection: React.FC = () => {
       level: 'Beginner',
       rating: 4.6,
       students: 1654,
-      thumbnail: '/course-images/course-19.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'UI/UX Design',
       tags: ['Figma', 'Design', 'Implementation'],
       description: 'Convert Figma designs into pixel-perfect code implementations.'
@@ -356,7 +365,7 @@ const CourseSelection: React.FC = () => {
       level: 'Advanced',
       rating: 4.9,
       students: 876,
-      thumbnail: '/course-images/course-20.jpg',
+      thumbnail: 'https://images.unsplash.com/photo-1667372393086-9d4001d51cf1?w=800&h=500&fit=crop&auto=format&q=80',
       category: 'Backend Development',
       tags: ['Microservices', 'Docker', 'Architecture'],
       description: 'Build scalable distributed systems with microservices and Docker.'
@@ -512,11 +521,11 @@ const CourseSelection: React.FC = () => {
       </div>
 
       {/* Course Grid */}
-      <div className="container mx-auto px-4 py-8 sm:py-12">
+      <div className="container mx-auto px-2 sm:px-4 md:px-6 py-6 sm:py-8 md:py-12">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 md:gap-6 xl:gap-8"
+          className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-5 md:gap-6 lg:gap-7"
         >
           {filteredCourses.map((course, index) => (
             <motion.div
@@ -524,24 +533,37 @@ const CourseSelection: React.FC = () => {
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              whileHover={{ y: -10, scale: 1.02 }}
+              whileHover={{ y: -8, scale: 1.01 }}
               onClick={() => {
                 console.log('Course card clicked:', course.id);
                 navigate(`/course-detail/${course.id}`);
               }}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 relative group cursor-pointer"
+              className="bg-white rounded-xl sm:rounded-2xl shadow-md hover:shadow-2xl overflow-hidden transition-all duration-300 relative group cursor-pointer h-[300px] sm:h-[340px] md:h-auto flex flex-col"
             >
               {/* Course Thumbnail */}
-              <div className="relative h-24 sm:h-36 md:h-44 overflow-hidden bg-gradient-to-br from-mint-400 to-blue-500">
+              <div className="relative h-40 sm:h-44 md:h-48 lg:h-52 overflow-hidden bg-gradient-to-br from-mint-400 to-blue-500">
                 <img 
-                  src={toHd(course.thumbnail, 800, 500)} 
-                  srcSet={`${toHd(course.thumbnail, 1200, 750)} 2x`}
-                  loading="lazy"
+                  src={getImagePath(course.thumbnail)}
                   alt={course.title}
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.currentTarget.src = 'https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?w=800&h=500&fit=crop&auto=format&q=80&dpr=2';
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  style={{
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    width: '100%',
+                    height: '100%',
+                    display: 'block'
                   }}
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    console.error('Image failed to load:', course.thumbnail, 'Full path:', getImagePath(course.thumbnail));
+                    if (!target.dataset.fallbackTried) {
+                      target.dataset.fallbackTried = '1';
+                      target.src = `/courseimages/course${course.id}.jpg`;
+                    } else {
+                      target.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#99f6e4"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#064e3b">Image unavailable</text></svg>');
+                    }
+                  }}
+                  loading="lazy"
                 />
                 {/* AI Recommended Badge */}
                 {course.isAIRecommended && (
@@ -555,7 +577,7 @@ const CourseSelection: React.FC = () => {
               </div>
 
               {/* Course Info */}
-              <div className="p-3 sm:p-5">
+              <div className="p-3 sm:p-5 md:p-6 flex-1 flex flex-col">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                     course.level === 'Beginner' ? 'bg-green-100 text-green-700' :
@@ -573,11 +595,11 @@ const CourseSelection: React.FC = () => {
                   )}
                 </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1.5 line-clamp-1">{course.title}</h3>
-                <p className="text-xs sm:text-sm text-gray-600 mb-2 truncate">by {course.instructor}</p>
+                <h3 className="text-sm sm:text-base md:text-lg font-bold text-gray-900 mb-1.5 line-clamp-1 sm:line-clamp-2">{course.title}</h3>
+                <p className="text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3 truncate">by {course.instructor}</p>
 
                 {/* Rating & Students */}
-                <div className="flex items-center gap-3 mb-3 text-xs text-gray-500">
+                <div className="flex items-center gap-2 sm:gap-3 mb-3 text-[10px] sm:text-sm text-gray-500">
                   <div className="flex items-center gap-1">
                     <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
                     <span>{course.rating}</span>
@@ -607,11 +629,11 @@ const CourseSelection: React.FC = () => {
                 )}
 
                 {/* Price */}
-                <div className="flex items-center justify-between mb-3">
-                  <div>
-                    <span className="text-xl sm:text-2xl font-bold text-gray-900">PKR {course.price.toLocaleString()}</span>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3 gap-1 mt-auto">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+                    <span className="text-base sm:text-xl md:text-2xl font-bold text-gray-900">PKR {course.price.toLocaleString()}</span>
                     {course.originalPrice && (
-                      <span className="text-xs sm:text-sm text-gray-500 line-through ml-2">
+                      <span className="text-xs sm:text-sm text-gray-500 line-through">
                         PKR {course.originalPrice.toLocaleString()}
                       </span>
                     )}
@@ -621,13 +643,13 @@ const CourseSelection: React.FC = () => {
                 {/* Action Buttons */}
                 <div className="flex gap-2">
                   <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={(e) => {
                       e.stopPropagation();
                       handleEnroll(course.id);
                     }}
-                    className={`flex-1 py-2 text-sm rounded-lg font-semibold transition-colors flex items-center justify-center gap-2 ${
+                    className={`flex-1 py-2 sm:py-2.5 text-[11px] sm:text-sm rounded-lg font-semibold transition-colors flex items-center justify-center gap-1 sm:gap-2 ${
                       isCourseEnrolled(course.id)
                         ? 'bg-green-600 text-white hover:bg-green-700'
                         : 'bg-mint-600 text-white hover:bg-mint-700'
@@ -686,14 +708,33 @@ const CourseSelection: React.FC = () => {
                 </button>
               </div>
 
-              {/* Preview Video Placeholder */}
-              <div className="aspect-video bg-gradient-to-br from-mint-400 to-blue-500 rounded-xl mb-6 flex items-center justify-center">
+              {/* Preview Image */}
+              <div className="aspect-video bg-gradient-to-br from-mint-400 to-blue-500 rounded-xl mb-6 overflow-hidden relative">
+                <img 
+                  src={getImagePath(previewCourse.thumbnail)}
+                  alt={previewCourse.title}
+                  className="w-full h-full object-cover"
+                  style={{
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    width: '100%',
+                    height: '100%',
+                    display: 'block'
+                  }}
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    console.error('Preview image failed to load:', previewCourse.thumbnail, 'Full path:', getImagePath(previewCourse.thumbnail));
+                    target.src = 'https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?w=800&h=500&fit=crop&auto=format&q=80';
+                  }}
+                />
                 <motion.div
                   animate={{ scale: [1, 1.1, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center"
+                  className="absolute inset-0 flex items-center justify-center"
                 >
-                  <Play className="w-10 h-10 text-white ml-1" />
+                  <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                    <Play className="w-10 h-10 text-white ml-1" />
+                  </div>
                 </motion.div>
               </div>
 

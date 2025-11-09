@@ -1,0 +1,36 @@
+/* Responsive Image Styles for Mobile Devices */
+img {
+  max-width: 100%;
+  height: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Ensure images in course cards render properly on mobile */
+.object-cover {
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* Fix for iOS Safari image rendering */
+@supports (-webkit-touch-callout: none) {
+  img {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+  
+  /* Prevent layout shift during image load */
+  img[loading="lazy"] {
+    min-height: 100px;
+  }
+}

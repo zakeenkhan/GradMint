@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All 20 Course Images Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .card p {
+            margin: 10px 0 0 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        .status {
+            text-align: center;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>🖼️ All 20 Course Images Test</h1>
+    <div id="status" class="status">Loading images...</div>
+    
+    <div class="grid">
+        <div class="card">
+            <img src="/courseimages/course1.jpg" alt="Course 1" onerror="this.style.border='3px solid red'">
+            <p>Course 1</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course2.jpg" alt="Course 2" onerror="this.style.border='3px solid red'">
+            <p>Course 2</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course3.jpg" alt="Course 3" onerror="this.style.border='3px solid red'">
+            <p>Course 3</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course4.jpg" alt="Course 4" onerror="this.style.border='3px solid red'">
+            <p>Course 4</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course5.jpg" alt="Course 5" onerror="this.style.border='3px solid red'">
+            <p>Course 5</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course6.jpg" alt="Course 6" onerror="this.style.border='3px solid red'">
+            <p>Course 6</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course7.jpg" alt="Course 7" onerror="this.style.border='3px solid red'">
+            <p>Course 7</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course8.jpg" alt="Course 8" onerror="this.style.border='3px solid red'">
+            <p>Course 8</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course9.jpg" alt="Course 9" onerror="this.style.border='3px solid red'">
+            <p>Course 9</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course10.jpg" alt="Course 10" onerror="this.style.border='3px solid red'">
+            <p>Course 10</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course11.jpg" alt="Course 11" onerror="this.style.border='3px solid red'">
+            <p>Course 11</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course12.jpg" alt="Course 12" onerror="this.style.border='3px solid red'">
+            <p>Course 12</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course13.jpg" alt="Course 13" onerror="this.style.border='3px solid red'">
+            <p>Course 13</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course14.jpg" alt="Course 14" onerror="this.style.border='3px solid red'">
+            <p>Course 14</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course15.jpg" alt="Course 15" onerror="this.style.border='3px solid red'">
+            <p>Course 15</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course16.jpg" alt="Course 16" onerror="this.style.border='3px solid red'">
+            <p>Course 16</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course17.jpg" alt="Course 17" onerror="this.style.border='3px solid red'">
+            <p>Course 17</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course18.jpg" alt="Course 18" onerror="this.style.border='3px solid red'">
+            <p>Course 18</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course19.jpg" alt="Course 19" onerror="this.style.border='3px solid red'">
+            <p>Course 19</p>
+        </div>
+        <div class="card">
+            <img src="/courseimages/course20.jpg" alt="Course 20" onerror="this.style.border='3px solid red'">
+            <p>Course 20</p>
+        </div>
+    </div>
+
+    <script>
+        let loadedCount = 0;
+        let errorCount = 0;
+        const totalImages = 20;
+        
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('load', () => {
+                loadedCount++;
+                updateStatus();
+            });
+            img.addEventListener('error', () => {
+                errorCount++;
+                updateStatus();
+            });
+        });
+        
+        function updateStatus() {
+            const status = document.getElementById('status');
+            if (loadedCount + errorCount === totalImages) {
+                if (errorCount === 0) {
+                    status.className = 'status success';
+                    status.textContent = `✅ Success! All ${totalImages} images loaded correctly!`;
+                } else {
+                    status.className = 'status error';
+                    status.textContent = `⚠️ ${loadedCount} images loaded, ${errorCount} failed (marked with red border)`;
+                }
+            } else {
+                status.textContent = `Loading... ${loadedCount}/${totalImages} images loaded`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -83,6 +83,17 @@ const Learning: React.FC = () => {
       students: '1.5k+',
       color: 'from-red-500 to-red-600',
       image: '/api/placeholder/300/200'
+    },
+    {
+      id: 'Devops Engineer',
+      title: 'Devops Engineer',
+      description: 'Devewlop and manage digital assets and systems',
+      icon: Brain,
+      level: 'Advanced',
+      duration: '18 weeks',
+      students: '1.5k+',
+      color: 'from-blue-500 to-blue-600',
+      image: '/api/placeholder/300/200'
     }
   ];
 
@@ -166,12 +177,12 @@ const Learning: React.FC = () => {
         ))}
       </div>
 
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8 relative z-10">
         {/* 1. Hero Section */}
         <motion.section
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          className="py-20 text-center relative"
+          className="py-12 sm:py-16 text-center relative"
         >
           <motion.div
             animate={{ 
@@ -186,32 +197,32 @@ const Learning: React.FC = () => {
             className="absolute top-10 right-10 w-20 h-20 bg-mint-200 rounded-full opacity-20"
           />
           
-          <h1 className="text-5xl md:text-7xl font-poppins font-bold text-gray-900 mb-6">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-poppins font-bold text-gray-900 mb-4 sm:mb-6">
             Choose Your{' '}
             <span className="bg-gradient-to-r from-mint-500 to-blue-600 bg-clip-text text-transparent">
               Learning Journey
             </span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-4xl mx-auto">
-            Two paths to success: Let AI guide you to your perfect career, or explore courses directly.
+          <p className="text-base sm:text-lg md:text-xl text-gray-600 mb-8 sm:mb-12 max-w-3xl mx-auto">
+            Pick a quick path or browse courses. Short, simple, and focused on your goals.
           </p>
 
           {/* Two Path Cards */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 max-w-4xl mx-auto mb-10 sm:mb-12">
             {/* AI Assessment Path */}
             <motion.div
               whileHover={{ y: -10, scale: 1.02 }}
-              className="bg-gradient-to-br from-mint-500 to-blue-600 p-8 rounded-2xl text-white shadow-xl cursor-pointer"
+              className="bg-gradient-to-br from-mint-500 to-blue-600 p-5 sm:p-7 rounded-2xl text-white shadow-xl cursor-pointer flex flex-col"
               onClick={() => navigate('/ai-assessment')}
             >
-              <div className="text-center">
-                <Brain className="w-16 h-16 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold mb-4">Start My Path</h3>
-                <p className="text-mint-100 mb-6 leading-relaxed">
-                  Don't know which course is best for you? Take our AI assessment to discover your perfect career path and get personalized course recommendations.
+              <div className="text-center flex-1 flex flex-col">
+                <Brain className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4" />
+                <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-4">Start My Path</h3>
+                <p className="text-mint-100 text-sm sm:text-base leading-relaxed line-clamp-4 mb-4 sm:mb-6">
+                  Take a quick AI assessment to discover your track and get tailored course picks.
                 </p>
-                <div className="bg-white/20 rounded-lg p-4 mb-6">
+                <div className="bg-white/20 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6">
                   <div className="flex items-center justify-center gap-2 text-sm">
                     <Sparkles className="w-4 h-4" />
                     <span>AI-Powered Career Matching</span>
@@ -221,7 +232,7 @@ const Learning: React.FC = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={(e) => { e.stopPropagation(); navigate('/assessment'); }}
-                  className="w-full bg-white text-mint-600 py-3 rounded-xl font-semibold hover:bg-mint-50 transition-colors"
+                  className="mt-auto w-full bg-white text-mint-600 py-2.5 sm:py-3 rounded-xl font-semibold text-sm sm:text-base hover:bg-mint-50 transition-colors"
                 >
                   Take Assessment
                 </motion.button>
@@ -231,16 +242,16 @@ const Learning: React.FC = () => {
             {/* Direct Course Browsing Path */}
             <motion.div
               whileHover={{ y: -10, scale: 1.02 }}
-              className="bg-white border-2 border-gray-200 p-8 rounded-2xl shadow-lg hover:border-mint-500 transition-all cursor-pointer"
+              className="bg-white border-2 border-gray-200 p-5 sm:p-7 rounded-2xl shadow-lg hover:border-mint-500 transition-all cursor-pointer flex flex-col"
               onClick={() => navigate('/courses')}
             >
-              <div className="text-center">
-                <BookOpen className="w-16 h-16 mx-auto mb-4 text-gray-700" />
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">Browse Courses</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                  Already know what you want to learn? Explore our comprehensive catalog of 20+ trending IT courses and start learning immediately.
+              <div className="text-center flex-1 flex flex-col">
+                <BookOpen className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 text-gray-700" />
+                <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-4 text-gray-900">Browse Courses</h3>
+                <p className="text-gray-600 text-sm sm:text-base mb-4 sm:mb-6 leading-relaxed line-clamp-4">
+                  Explore 20+ trending IT courses and start learning right away.
                 </p>
-                <div className="bg-gray-50 rounded-lg p-4 mb-6">
+                <div className="bg-gray-50 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6">
                   <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
                     <Target className="w-4 h-4" />
                     <span>20+ Premium Courses Available</span>
@@ -250,7 +261,7 @@ const Learning: React.FC = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={(e) => { e.stopPropagation(); navigate('/courses'); }}
-                  className="w-full bg-gray-900 text-white py-3 rounded-xl font-semibold hover:bg-gray-800 transition-colors"
+                  className="mt-auto w-full bg-gray-900 text-white py-2.5 sm:py-3 rounded-xl font-semibold text-sm sm:text-base hover:bg-gray-800 transition-colors"
                 >
                   Explore Courses
                 </motion.button>
@@ -259,7 +270,7 @@ const Learning: React.FC = () => {
           </div>
 
           {/* Process Flow Indicator */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-12">
             <p className="text-gray-500 mb-4">Complete Learning Flow:</p>
             <div className="flex items-center justify-center gap-2 text-sm text-gray-600 flex-wrap">
               <span className="bg-mint-100 px-3 py-1 rounded-full">Assessment/Browse</span>
@@ -277,7 +288,7 @@ const Learning: React.FC = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.5 }}
-            className="relative mx-auto w-96 h-64 mb-20"
+            className="hidden sm:block relative mx-auto w-80 sm:w-96 h-56 sm:h-64 mb-12 sm:mb-20"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-mint-100 to-blue-100 rounded-3xl opacity-50" />
             <div className="absolute inset-4 flex items-center justify-center">
@@ -314,16 +325,16 @@ const Learning: React.FC = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="py-20 bg-white/50 rounded-3xl mb-20"
+          className="py-12 sm:py-16 bg-white/60 rounded-3xl mb-12 sm:mb-20"
         >
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-12">
             <h2 className="text-4xl md:text-5xl font-poppins font-bold text-gray-900 mb-4">
               The Learning Ecosystem
             </h2>
             <p className="text-xl text-gray-600">Your journey from assessment to career success</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 relative max-w-5xl mx-auto">
             {/* Connecting Line */}
             <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-mint-200 via-blue-200 to-mint-200 transform -translate-y-1/2" />
             
@@ -335,7 +346,7 @@ const Learning: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.2 }}
                 whileHover={{ y: -10, scale: 1.05 }}
-                className={`relative bg-white rounded-2xl p-8 shadow-lg cursor-pointer transition-all duration-300 ${
+                className={`relative bg-white rounded-2xl p-5 sm:p-6 shadow-lg cursor-pointer transition-all duration-300 overflow-hidden ${
                   currentStep === index ? 'ring-4 ring-mint-200 shadow-2xl' : ''
                 }`}
               >
@@ -347,8 +358,8 @@ const Learning: React.FC = () => {
                   {step.id}
                 </div>
                 
-                <h3 className="text-xl font-bold text-gray-900 mb-3 text-center">{step.title}</h3>
-                <p className="text-gray-600 text-center">{step.description}</p>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 text-center">{step.title}</h3>
+                <p className="text-gray-600 text-sm sm:text-base text-center">{step.description}</p>
               </motion.div>
             ))}
           </div>
@@ -359,16 +370,16 @@ const Learning: React.FC = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="py-20"
+          className="py-12 sm:py-16"
         >
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-16">
             <h2 className="text-4xl md:text-5xl font-poppins font-bold text-gray-900 mb-4">
               Choose Your Path
             </h2>
             <p className="text-xl text-gray-600">Discover the perfect learning journey for your goals</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 max-w-6xl mx-auto">
             {learningPaths.map((path, index) => (
               <motion.div
                 key={path.id}
@@ -377,21 +388,21 @@ const Learning: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -10, scale: 1.02 }}
-                className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group"
+                className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group flex flex-col h-full"
                 onClick={() => navigate(`/courses?path=${path.id}`)}
               >
-                <div className={`h-48 bg-gradient-to-br ${path.color} relative p-6 text-white`}>
-                  <path.icon className="w-12 h-12 mb-4" />
-                  <div className="absolute top-4 right-4">
-                    <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">
+                <div className={`h-40 sm:h-48 bg-gradient-to-br ${path.color} relative p-5 sm:p-6 text-white`}>
+                  <path.icon className="w-10 h-10 sm:w-12 sm:h-12 mb-3 sm:mb-4 ml-1 sm:ml-0 mt-1 sm:mt-0" />
+                  <div className="absolute top-2 right-2 sm:top-4 sm:right-4">
+                    <span className="bg-white/20 backdrop-blur-sm px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs sm:text-sm font-medium">
                       {path.level}
                     </span>
                   </div>
                 </div>
                 
-                <div className="p-6">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">{path.title}</h3>
-                  <p className="text-gray-600 mb-4">{path.description}</p>
+                <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2 line-clamp-1">{path.title}</h3>
+                  <p className="text-gray-600 text-sm sm:text-base mb-4 line-clamp-2">{path.description}</p>
                   
                   <div className="flex items-center justify-between text-sm text-gray-500 mb-6">
                     <span className="flex items-center">
@@ -408,7 +419,7 @@ const Learning: React.FC = () => {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={(e) => { e.stopPropagation(); navigate(`/courses?path=${path.id}`); }}
-                    className="w-full bg-gray-900 text-white py-3 rounded-xl font-semibold group-hover:bg-mint-600 transition-all duration-300 flex items-center justify-center"
+                    className="mt-auto w-full bg-gray-900 text-white py-2.5 sm:py-3 rounded-xl font-semibold text-sm sm:text-base group-hover:bg-mint-600 transition-all duration-300 flex items-center justify-center"
                   >
                     Explore Path
                     <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
