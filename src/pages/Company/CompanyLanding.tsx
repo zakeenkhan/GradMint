@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { companiesData, Company } from '../../data/companies';
+import ScrollButton from '../../components/ScrollButton';
 
 const CompanyLanding: React.FC = () => {
   const navigate = useNavigate();
@@ -314,7 +315,8 @@ const CompanyLanding: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating scroll control removed on request */}
+      {/* Subtle scroll suggestion buttons */}
+      <ScrollButton />
     </div>
   );
 };

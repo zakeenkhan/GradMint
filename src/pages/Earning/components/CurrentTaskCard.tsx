@@ -11,7 +11,6 @@ import {
   ChevronUp,
   ExternalLink,
   Upload,
-  Pause,
   AlertCircle
 } from 'lucide-react';
 
@@ -294,7 +293,7 @@ const CurrentTaskCard: React.FC<CurrentTaskCardProps> = ({
 
       {/* Action Buttons */}
       <div className="p-6 border-t border-gray-100 bg-gray-50">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="text-sm text-gray-600">
             {isTaskActive && (
               <div className="flex items-center space-x-2">
@@ -304,11 +303,11 @@ const CurrentTaskCard: React.FC<CurrentTaskCardProps> = ({
             )}
           </div>
           
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 w-full sm:w-auto">
             {canStartTask && (
               <motion.button
                 onClick={onStartTask}
-                className="bg-mint-500 hover:bg-mint-600 text-white px-6 py-3 rounded-lg flex items-center space-x-2 font-medium transition-colors"
+                className="bg-mint-500 hover:bg-mint-600 text-white px-6 py-3 rounded-lg flex items-center justify-center space-x-2 font-medium transition-colors w-full sm:w-auto whitespace-nowrap"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -320,7 +319,7 @@ const CurrentTaskCard: React.FC<CurrentTaskCardProps> = ({
             {canContinueTask && (
               <motion.button
                 onClick={onContinueTask}
-                className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg flex items-center space-x-2 font-medium transition-colors"
+                className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg flex items-center justify-center space-x-2 font-medium transition-colors w-full sm:w-auto whitespace-nowrap"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -332,7 +331,7 @@ const CurrentTaskCard: React.FC<CurrentTaskCardProps> = ({
             {canSubmitTask && (
               <motion.button
                 onClick={onSubmitTask}
-                className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg flex items-center space-x-2 font-medium transition-colors"
+                className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg flex items-center justify-center space-x-2 font-medium transition-colors w-full sm:w-auto whitespace-nowrap"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >

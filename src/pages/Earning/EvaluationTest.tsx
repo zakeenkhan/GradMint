@@ -1,5 +1,5 @@
 /* eslint-disable no-template-curly-in-string */
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
@@ -3100,6 +3100,19 @@ const EvaluationTest: React.FC = () => {
   const [score, setScore] = useState({ theory: 0, practical: 0, total: 0, mcq: 0, weakAreas: [] as string[] });
   const [testPassed, setTestPassed] = useState(false);
   const visibilityTimeoutRef = useRef<NodeJS.Timeout>();
+
+  // Always start at the top on mount and when the major test state changes
+  useLayoutEffect(() => {
+    const scrollTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    scrollTop();
+    const raf = requestAnimationFrame(scrollTop);
+    const t = setTimeout(scrollTop, 120);
+    return () => { cancelAnimationFrame(raf); clearTimeout(t); };
+  }, [testState]);
 
   // Shuffle array function
   const shuffleArray = (array: Question[]) => {

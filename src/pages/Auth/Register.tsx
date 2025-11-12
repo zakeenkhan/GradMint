@@ -96,7 +96,7 @@ const Register: React.FC = () => {
           {/* Account Type Selection */}
           <div className="mb-6">
             <label className="block text-sm font-medium text-gray-700 mb-2">I am a</label>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => {
@@ -104,14 +104,14 @@ const Register: React.FC = () => {
                   // Use setValue to properly update the form
                   setValue('role', 'student');
                 }}
-                className={`p-4 border-2 rounded-lg transition-all ${
+                className={`p-4 border-2 rounded-lg transition-all flex flex-col items-center justify-center text-center ${
                   accountType === 'student'
                     ? 'border-mint-500 bg-mint-50'
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
                 <User className="h-6 w-6 mx-auto mb-2 text-mint-600" />
-                <span className="block font-medium">Student/Graduate</span>
+                <span className="block font-medium text-sm leading-tight break-words text-center">Student/Graduate</span>
               </button>
               <button
                 type="button"
@@ -120,14 +120,14 @@ const Register: React.FC = () => {
                   // Use setValue to properly update the form
                   setValue('role', 'company');
                 }}
-                className={`p-4 border-2 rounded-lg transition-all ${
+                className={`p-4 border-2 rounded-lg transition-all flex flex-col items-center justify-center text-center ${
                   accountType === 'company'
                     ? 'border-mint-500 bg-mint-50'
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
                 <Building className="h-6 w-6 mx-auto mb-2 text-mint-600" />
-                <span className="block font-medium">Company</span>
+                <span className="block font-medium text-sm leading-tight break-words text-center">Company</span>
               </button>
             </div>
           </div>

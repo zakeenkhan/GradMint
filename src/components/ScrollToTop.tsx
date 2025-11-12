@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const ScrollToTop = () => {
@@ -13,18 +13,28 @@ const ScrollToTop = () => {
     }
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const scrollTop = () => {
+      // Force instant jump to top
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     };
 
-    // Immediate scroll
+    // Synchronous before paint
     scrollTop();
-    // Delayed scroll to handle late content/layout shifts
-    const t = window.setTimeout(scrollTop, 150);
-    return () => window.clearTimeout(t);
+
+    // Then again on next frame (for components that mount after paint)
+    const raf = requestAnimationFrame(scrollTop);
+
+    // And again shortly after to counter late layout shifts
+    const t0 = window.setTimeout(scrollTop, 0);
+    const t1 = window.setTimeout(scrollTop, 150);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t0);
+      clearTimeout(t1);
+    };
   }, [pathname, search]);
 
   return null;

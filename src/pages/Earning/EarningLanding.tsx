@@ -29,11 +29,10 @@ const mockUser = {
 
 const EarningLanding: React.FC = () => {
   const navigate = useNavigate();
-  const [userState, setUserState] = useState(mockUser);
+  const [userState] = useState(mockUser);
   const [currentTaskIndex, setCurrentTaskIndex] = useState(0);
   const [activeSkill, setActiveSkill] = useState<string>('');
   const [activeCompletedCount, setActiveCompletedCount] = useState<number>(0);
-  const [activeCurrentTaskId, setActiveCurrentTaskId] = useState<number>(0);
   const [hasActiveSession, setHasActiveSession] = useState<boolean>(false);
 
   // Detect active task session from localStorage and compute progress
@@ -50,7 +49,6 @@ const EarningLanding: React.FC = () => {
       const hasSession = Boolean(savedSkill) && !Number.isNaN(savedCurrentTaskId) && savedCurrentTaskId > 0;
       setActiveSkill(savedSkill);
       setActiveCompletedCount(completedCount);
-      setActiveCurrentTaskId(hasSession ? savedCurrentTaskId : 0);
       setHasActiveSession(hasSession);
     } catch (_e) {
       setHasActiveSession(false);
@@ -100,7 +98,7 @@ const EarningLanding: React.FC = () => {
       setCurrentTaskIndex((prev) => (prev + 1) % featuredTasks.length);
     }, 4000);
     return () => clearInterval(interval);
-  }, []);
+  }, [featuredTasks.length]);
 
   const handlePrimaryAction = () => {
     if (eligibilityState === 'certified' || eligibilityState === 'eligible') {
@@ -149,15 +147,15 @@ const EarningLanding: React.FC = () => {
       {/* Active Task Progress Banner */}
       {hasActiveSession && (
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-          <div className="flex items-center justify-between bg-mint-50 border border-mint-200 rounded-xl p-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-mint-50 border border-mint-200 rounded-xl p-4 gap-3">
             <div className="flex items-center gap-3">
               <div className="px-3 py-1 rounded-lg bg-mint-600 text-white text-sm font-semibold">
                 {activeSkill}
               </div>
               <span className="text-sm text-gray-700">Task {activeCompletedCount} of 20 completed</span>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="w-40 sm:w-56">
+            <div className="flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4">
+              <div className="flex-1 min-w-[140px] sm:w-56">
                 <div className="w-full h-2 rounded-full bg-mint-100 overflow-hidden">
                   <div
                     className="h-full bg-mint-500 transition-all"
@@ -167,7 +165,7 @@ const EarningLanding: React.FC = () => {
               </div>
               <button
                 onClick={() => navigate('/earning/marketplace')}
-                className="bg-mint-600 text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-mint-700"
+                className="bg-mint-600 text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-mint-700 w-full sm:w-auto whitespace-nowrap"
               >
                 Continue Task
               </button>

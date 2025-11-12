@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useLayoutEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -54,6 +54,19 @@ const PaymentSystem: React.FC = () => {
     email: '',
     phone: ''
   });
+
+  // Always start at the top on mount and whenever we switch to the success view
+  useLayoutEffect(() => {
+    const scrollTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    scrollTop();
+    const raf = requestAnimationFrame(scrollTop);
+    const t = setTimeout(scrollTop, 100);
+    return () => { cancelAnimationFrame(raf); clearTimeout(t); };
+  }, [paymentComplete]);
 
   // Sample course data (in real app, fetch from API)
   const course: Course = {

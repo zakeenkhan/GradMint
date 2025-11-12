@@ -11,12 +11,12 @@ const ScrollButton: React.FC = () => {
       const currentScrollY = window.scrollY;
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
-      
-      // Show scroll down button when scrolling from top (not at bottom)
+
+      // Show scroll down suggestion after a very small scroll, but hide when near bottom
       const notAtBottom = currentScrollY + windowHeight < documentHeight - 100;
-      setShowScrollDown(currentScrollY > 100 && notAtBottom);
-      
-      // Show scroll up button when near or at bottom
+      setShowScrollDown(currentScrollY > 10 && notAtBottom);
+
+      // Show scroll up suggestion ONLY when near bottom
       const nearBottom = currentScrollY + windowHeight >= documentHeight - 300;
       setShowScrollUp(nearBottom);
     };
@@ -46,12 +46,12 @@ const ScrollButton: React.FC = () => {
       {showScrollDown && (
         <motion.button
           initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 0.6, x: 0 }}
+          animate={{ opacity: 0.45, x: 0 }}
           exit={{ opacity: 0, x: 50 }}
-          whileHover={{ opacity: 1, scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ opacity: 0.7, scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
           onClick={scrollToBottom}
-          className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 bg-mint-600 text-white p-2 sm:p-3 rounded-full shadow-md hover:bg-mint-700 transition-colors"
+          className="fixed right-3 sm:right-4 top-1/2 -translate-y-1/2 mt-10 z-10 bg-mint-600/80 text-white p-2 rounded-full shadow-none hover:bg-mint-700/80 transition-colors"
           title="Scroll to bottom"
         >
           <ArrowDown className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -62,12 +62,12 @@ const ScrollButton: React.FC = () => {
       {showScrollUp && (
         <motion.button
           initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 0.6, x: 0 }}
+          animate={{ opacity: 0.45, x: 0 }}
           exit={{ opacity: 0, x: -50 }}
-          whileHover={{ opacity: 1, scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ opacity: 0.7, scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
           onClick={scrollToTop}
-          className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 bg-mint-600 text-white p-2 sm:p-3 rounded-full shadow-md hover:bg-mint-700 transition-colors"
+          className="fixed left-3 sm:left-4 top-1/2 -translate-y-1/2 -mt-10 z-10 bg-mint-600/80 text-white p-2 rounded-full shadow-none hover:bg-mint-700/80 transition-colors"
           title="Scroll to top"
         >
           <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5" />

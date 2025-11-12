@@ -7,6 +7,7 @@ import {
   Clock, DollarSign, FileText, Search, BarChart3, MessageSquare,
   Shield, Zap, Globe, ArrowRight, Building2, Sparkles, Mail, Phone, MapPin, Building
 } from 'lucide-react';
+import ScrollButton from '../../components/ScrollButton';
 
 const CompanyHomeLanding: React.FC = () => {
   const navigate = useNavigate();
@@ -661,6 +662,8 @@ const CompanyHomeLanding: React.FC = () => {
           </motion.div>
         </div>
       </div>
+      {/* Subtle scroll suggestion buttons */}
+      <ScrollButton />
     </div>
   );
 };

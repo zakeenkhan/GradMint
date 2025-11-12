@@ -703,7 +703,7 @@ const TaskMarketplaceNew: React.FC = () => {
 
                           {/* Action Button */}
                           <div className="pt-2">
-                            <div className="bg-gradient-to-r from-mint-500 to-mint-600 text-white px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center flex items-center justify-center gap-2">
+                            <div className="bg-gradient-to-r from-mint-500 to-mint-600 text-white px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-center flex items-center justify-center gap-2 whitespace-nowrap w-full sm:w-auto">
                               <Play className="w-4 h-4" />
                               Continue Tasks
                             </div>

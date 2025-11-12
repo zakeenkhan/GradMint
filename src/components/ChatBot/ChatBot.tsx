@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Bot } from 'lucide-react';
+import { X, Send, Bot, RotateCcw } from 'lucide-react';
 import './chatbot.css';
 import { knowledgeBase } from './knowledgeBase';
 
@@ -32,9 +32,11 @@ const ChatBot: React.FC = () => {
     { label: '🎓 About GradMint', value: 'What is GradMint?' },
   ];
 
-  // Load chat history from localStorage
+  // Load chat history from localStorage and handle first-time vs returning users
   useEffect(() => {
     const savedMessages = localStorage.getItem('gradmint_chat_history');
+    const hasVisitedBefore = localStorage.getItem('gradmint_user_visited');
+    
     if (savedMessages) {
       try {
         const parsed = JSON.parse(savedMessages);
@@ -49,11 +51,22 @@ const ChatBot: React.FC = () => {
       } catch {
         setMessages([]);
       }
-    } else {
-      // Send welcome message on first visit
+    } else if (!hasVisitedBefore) {
+      // First-time visitor - show comprehensive welcome
       const welcomeMessage: Message = {
         id: Date.now().toString(),
-        text: "👋 Welcome to GradMint! I'm here to help you explore our programs, learn how to earn, and guide you on your journey. What would you like to know?",
+        text: "👋 Welcome to GradMint! I'm your AI assistant, here to guide you through our platform where fresh IT graduates learn real skills and earn real experience.\n\n🎯 I can help you with:\n• Course recommendations & enrollment\n• Earning opportunities & tasks\n• Company connections & job applications\n• Platform navigation & features\n\nWhat would you like to explore first?",
+        sender: 'bot',
+        timestamp: new Date(),
+      };
+      setMessages([welcomeMessage]);
+      // Mark user as visited
+      localStorage.setItem('gradmint_user_visited', 'true');
+    } else {
+      // Returning user with no chat history - show brief welcome
+      const welcomeMessage: Message = {
+        id: Date.now().toString(),
+        text: "👋 Welcome back to GradMint! I'm here to help you with courses, earning opportunities, company connections, and more. What would you like to know?",
         sender: 'bot',
         timestamp: new Date(),
       };
@@ -142,7 +155,16 @@ const ChatBot: React.FC = () => {
     }
 
     if (bestAnswer) return bestAnswer;
-    return "I can help guide you! You can explore our main pages or ask about our programs, enrollment, earning opportunities, or contact support. 😊";
+    
+    // Enhanced fallback for irrelevant questions
+    const irrelevantKeywords = ['weather', 'sports', 'politics', 'news', 'food', 'movie', 'music', 'game', 'celebrity', 'personal', 'relationship', 'health', 'medicine', 'recipe', 'travel', 'shopping'];
+    const hasIrrelevantContent = irrelevantKeywords.some(keyword => input.includes(keyword));
+    
+    if (hasIrrelevantContent) {
+      return "I'm GradMint's AI assistant, specialized in helping with our platform - courses, earning opportunities, company connections, and career guidance. For questions outside of GradMint services, I'd recommend consulting other resources. How can I help you with your learning or career journey on GradMint? 🚀";
+    }
+    
+    return "I can help guide you through GradMint! Here's what I can assist with:\n\n🎓 **Learning**: Courses, assessments, certificates\n💰 **Earning**: Tasks, evaluations, payments\n🏢 **Companies**: Job applications, partnerships\n👥 **Community**: Forums, mentorship\n📊 **Profile**: Portfolio, progress tracking\n\nWhat would you like to explore? 😊";
   };
 
   // Handle sending a message
@@ -185,9 +207,10 @@ const ChatBot: React.FC = () => {
   const clearChat = () => {
     setMessages([]);
     localStorage.removeItem('gradmint_chat_history');
+    // Show proper greeting message after clearing chat
     const welcomeMessage: Message = {
       id: Date.now().toString(),
-      text: "Chat cleared! How can I help you today?",
+      text: "👋 Hello! Welcome to GradMint — where fresh graduates learn real skills and earn real experience. I can help you with courses, earning opportunities, company connections, and more. What would you like to know?",
       sender: 'bot',
       timestamp: new Date(),
     };
@@ -247,13 +270,23 @@ const ChatBot: React.FC = () => {
                   <p className="chatbot-subtitle">Always here to help 🚀</p>
                 </div>
               </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="chatbot-close-btn"
-                aria-label="Close chat"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={clearChat}
+                  className="chatbot-clear-btn"
+                  aria-label="Clear chat"
+                  title="Clear chat history"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="chatbot-close-btn"
+                  aria-label="Close chat"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             {/* Messages Container */}

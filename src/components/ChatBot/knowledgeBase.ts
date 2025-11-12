@@ -247,7 +247,7 @@ export const knowledgeBase = [
   // === SUPPORT & HELP ===
   {
     keywords: ['contact', 'help', 'support', 'email', 'phone', 'reach', 'talk', 'customer service'],
-    answer: "Get help anytime! 📧 Email: support@gradmint.com 💬 Live Chat: Available 9 AM - 9 PM 📱 WhatsApp: +92-XXX-XXXXXXX 📞 Phone support 🎫 Submit ticket from Contact page. We're here to help!",
+    answer: "Get help anytime! 📧 Email: support@gradmint.com 💬 Live Chat: Available 9 AM - 9 PM 📱 WhatsApp: +92 3439644996 📞 Phone support 🎫 Submit ticket from Contact page. We're here to help!",
   },
   {
     keywords: ['problem', 'issue', 'bug', 'error', 'not working', 'broken'],
@@ -306,5 +306,63 @@ export const knowledgeBase = [
   {
     keywords: ['referral', 'refer friend', 'bonus', 'invite'],
     answer: "Earn by referring friends! 🎁 PKR 500 bonus per referral 💰 Your friend gets 10% discount 🔗 Share your unique referral link 📈 Unlimited referrals. Find your link in Profile → Referrals!",
+  },
+
+  // === WEBSITE NAVIGATION & FLOW ===
+  {
+    keywords: ['navigation', 'menu', 'pages', 'website flow', 'how to navigate', 'where to find'],
+    answer: "GradMint website navigation: 🏠 **Home** - Overview & getting started 📚 **Learning** - Courses & AI Assessment 💰 **Earning** - Tasks & evaluations 🏢 **Companies** - Job opportunities 👥 **Community** - Forums & mentorship 👤 **Profile** - Your dashboard. Use the top navigation menu!",
+  },
+  {
+    keywords: ['getting started', 'first time', 'new user', 'where to start', 'begin journey'],
+    answer: "Welcome to GradMint! Here's your step-by-step journey: 1️⃣ **Register** your account 2️⃣ **Take AI Assessment** (Learning page) 3️⃣ **Enroll in courses** based on recommendations 4️⃣ **Complete courses** and earn certificates 5️⃣ **Pass skill evaluation** (Earning page) 6️⃣ **Start earning** from tasks 7️⃣ **Apply to companies** for jobs!",
+  },
+  {
+    keywords: ['home page', 'homepage', 'main page', 'landing page'],
+    answer: "The Home page is your starting point! It features: 🎯 Hero section with our mission 📊 Success statistics 🎓 Course highlights 💼 Company partnerships 📝 Student testimonials 🚀 Call-to-action buttons. Perfect introduction to GradMint!",
+  },
+  {
+    keywords: ['learning page', 'courses page', 'education section'],
+    answer: "Learning page is your education hub: 🧠 **AI Assessment** - Find your perfect path 📚 **Course Catalog** - Browse 20+ courses 🔍 **Filters** - By category, level, duration 🎯 **Recommendations** - Personalized suggestions 📊 **Progress Tracking** - Your learning journey. Start here for skill development!",
+  },
+  {
+    keywords: ['earning page', 'tasks page', 'money section'],
+    answer: "Earning page unlocks income opportunities: 📝 **Skill Evaluation** - Qualify for paid tasks 🛒 **Task Marketplace** - Browse available projects 💼 **My Tasks** - Track active work 💰 **Earnings Dashboard** - View income stats 🏆 **Leaderboard** - Top earners. Complete evaluation first!",
+  },
+  {
+    keywords: ['companies page', 'jobs page', 'employers section'],
+    answer: "Companies page connects you with employers: 🏢 **Company Directory** - 120+ partners 🔍 **Search & Filter** - By location, industry 💼 **Job Listings** - Open positions 📄 **Application Tracker** - Your applications 🌟 **Company Reviews** - Ratings & feedback. Build your career here!",
+  },
+  {
+    keywords: ['community page', 'forums page', 'social section'],
+    answer: "Community page builds connections: 💬 **Discussion Forums** - Ask & answer questions 👨‍🏫 **Mentorship** - Book expert sessions 🤝 **Networking** - Connect with peers 📚 **Resource Sharing** - Study materials 🎉 **Events** - Workshops & webinars. Learn together!",
+  },
+  {
+    keywords: ['profile page', 'dashboard', 'account page', 'my account'],
+    answer: "Profile page is your personal dashboard: 👤 **Personal Info** - Edit details 📚 **My Courses** - Enrolled & completed 🎓 **Certificates** - Download & share 💰 **Wallet** - Earnings & withdrawals 🎨 **Portfolio** - Showcase projects ⚙️ **Settings** - Account preferences. Your central hub!",
+  },
+  {
+    keywords: ['register', 'signup', 'create account', 'join now'],
+    answer: "Ready to join GradMint? Registration is simple: 1️⃣ Click **'Join Now'** or **'Register'** 2️⃣ Fill basic details (name, email, phone) 3️⃣ Verify email address 4️⃣ Complete profile setup 5️⃣ Take AI Assessment (recommended) 6️⃣ Start learning immediately! Welcome aboard! 🎉",
+  },
+  {
+    keywords: ['login', 'signin', 'access account', 'log in'],
+    answer: "Access your GradMint account: 1️⃣ Click **'Login'** in top-right corner 2️⃣ Enter email & password 3️⃣ Click 'Sign In' 4️⃣ Access your dashboard. Forgot password? Click 'Forgot Password' for reset instructions. Stay logged in for convenience!",
+  },
+  {
+    keywords: ['mobile app', 'app download', 'android app', 'ios app'],
+    answer: "GradMint mobile apps coming soon! 📱 Currently, our website is fully mobile-responsive and works perfectly on all devices. You can access all features through your mobile browser. Native apps for Android & iOS are in development!",
+  },
+  {
+    keywords: ['website features', 'platform features', 'what can i do'],
+    answer: "GradMint platform offers comprehensive features: 🎓 **Learn** - 20+ courses with certificates 💰 **Earn** - Paid tasks from real companies 🏢 **Connect** - Direct company applications 👥 **Network** - Community & mentorship 📊 **Track** - Progress & earnings 🎨 **Showcase** - Professional portfolio. Everything for your career!",
+  },
+  {
+    keywords: ['search', 'find', 'look for', 'where is'],
+    answer: "Finding what you need on GradMint: 🔍 **Search Bar** - Top of every page 🏷️ **Categories** - Filter courses/tasks/companies 📍 **Navigation Menu** - Quick access to main sections 🎯 **Quick Links** - Footer shortcuts 💬 **Ask Me** - I'm here to guide you! What are you looking for?",
+  },
+  {
+    keywords: ['footer', 'bottom page', 'links', 'sitemap'],
+    answer: "Footer contains important links: 📞 **Contact Info** - Phone, email, address 📄 **Legal Pages** - Privacy, Terms, Refund 🔗 **Quick Links** - Popular courses, companies 📱 **Social Media** - Follow us for updates 📧 **Newsletter** - Subscribe for news 🗺️ **Sitemap** - All pages listed!",
   },
 ];
